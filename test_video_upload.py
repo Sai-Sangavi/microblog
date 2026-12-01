@@ -3,7 +3,6 @@ import os
 import shutil
 import tempfile
 import unittest
-import sqlalchemy as sa
 from app import create_app, db
 from app.models import Post
 from test_comments import TestConfig, make_user
@@ -15,7 +14,7 @@ class VideoConfig(TestConfig):
 
 
 def post_count():
-    return db.session.scalar(sa.select(sa.func.count(Post.id)))
+    return db.session.scalar(db.select(db.func.count(Post.id)))
 
 
 class VideoUploadTests(unittest.TestCase):
@@ -36,6 +35,13 @@ class VideoUploadTests(unittest.TestCase):
         db.drop_all()
         self.ctx.pop()
         shutil.rmtree(self.dir, ignore_errors=True)
+
+    def make_post(self, body):
+        post = Post()
+        post.body = body
+        post.author = self.user
+        db.session.add(post)
+        return post
 
     def upload(self, name="clip.mp4", size=100, client=None):
         return (client or self.client).post(
@@ -59,7 +65,7 @@ class VideoUploadTests(unittest.TestCase):
         self.client.post(
             "/new_post", data={"body": "Our weekend hike.", "video_token": token}
         )
-        p = db.session.scalar(sa.select(Post))
+        p = db.session.scalar(db.select(Post))
         self.assertEqual(p.body, "Our weekend hike.")  # AC6
         self.assertTrue(p.video_filename.endswith(".mp4"))
 
@@ -133,7 +139,7 @@ class VideoUploadTests(unittest.TestCase):
         self.assertTrue(
             r.headers["Location"].endswith("/index") or r.headers["Location"] == "/"
         )
-        p = db.session.scalar(sa.select(Post))
+        p = db.session.scalar(db.select(Post))
         self.assertEqual(p.body, "")
         self.assertEqual(self.pending_files(), [])
         self.assertTrue(
@@ -168,16 +174,69 @@ class VideoUploadTests(unittest.TestCase):
         token = self.token()
         self.client.delete(f"/new_post/video/{token}")
         self.client.post("/new_post", data={"body": "hi"})
-        p = db.session.scalar(sa.select(Post))
+        p = db.session.scalar(db.select(Post))
         self.assertEqual(p.body, "hi")
         self.assertIsNone(p.video_filename)
 
     def test_existing_post_without_video_still_renders(self):
-        p = Post(body="old", author=self.user)
-        db.session.add(p)
+        p = self.make_post("old")
         db.session.commit()
         self.assertIsNone(db.session.get(Post, p.id).video_filename)
         self.assertEqual(self.client.get("/explore").status_code, 200)
+
+    # The failed state is client-side script, which unittest cannot run: these
+    # assert the DOM hooks and the server contract of Publish without video.
+    def test_page_ships_upload_failed_state_hooks(self):
+        html = self.client.get("/new_post").get_data(as_text=True)
+        self.assertRegex(
+            html,
+            r'<div[^>]*class="alert alert-danger"[^>]*id="upload-error"[^>]*role="alert"'
+            r'|<div[^>]*role="alert"[^>]*id="upload-error"',
+        )
+        self.assertIn("Upload failed", html)
+        self.assertRegex(html, r'<button[^>]*id="retry-upload"')
+        self.assertIn("connection dropped", html)
+        self.assertIn("We couldn", html)
+
+    def test_text_field_is_not_inside_failed_state_blocks(self):
+        html = self.client.post("/new_post", data={"body": "x" * 141}).get_data(
+            as_text=True
+        )
+        self.assertIn("x" * 141, html)
+        self.assertNotIn("box.value =", html)
+
+    def test_failed_state_actions_present_and_hidden_by_default(self):
+        html = self.client.get("/new_post").get_data(as_text=True)
+        self.assertRegex(html, r'<button[^>]*id="remove-video"[^>]*\bhidden\b')
+        self.assertRegex(html, r'<button[^>]*id="publish-without-video"[^>]*\bhidden\b')
+        self.assertIn("Remove video", html)
+        self.assertRegex(html, r'<button[^>]*id="choose-video"')
+
+    def test_failed_upload_leaves_no_video_attached(self):
+        r = self.upload("notes.txt")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(self.pending_files(), [])
+        self.client.post("/new_post", data={"body": "hi", "video_token": ""})
+        self.assertIsNone(db.session.scalar(db.select(Post)).video_filename)
+
+    def test_publish_without_video_redirects_home(self):
+        r = self.client.post(
+            "/new_post", data={"body": "Our weekend hike.", "video_token": ""}
+        )
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(
+            r.headers["Location"].endswith("/index") or r.headers["Location"] == "/"
+        )
+
+    def test_text_only_post_after_failed_upload_is_first_on_home(self):
+        self.make_post("older")
+        db.session.commit()
+        self.client.post(
+            "/new_post", data={"body": "Our weekend hike.", "video_token": ""}
+        )
+        html = self.client.get("/index").get_data(as_text=True)
+        self.assertLess(html.index("Our weekend hike."), html.index("older"))
+        self.assertNotIn("<video", html)
 
 
 if __name__ == "__main__":

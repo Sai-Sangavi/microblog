@@ -11,6 +11,7 @@
   </div>
   <form method="post" novalidate class="stack-lg">
     {{ form.hidden_tag() }}
+    <div class="alert alert-danger" role="alert" id="upload-error" tabindex="-1" hidden></div>
     {% if publish_error %}
     <div class="alert alert-danger" role="alert" id="publish-error">{{ _("Your post didn't publish. Check your connection and press Publish to try again. Your text is still here.") }}</div>
     {% endif %}
@@ -43,12 +44,22 @@
         <progress class="progress-bar" id="upload-progress" max="100" value="{{ 100 if video_ready else 0 }}" aria-label="{{ _('Video upload progress') }}"></progress>
         <span class="text-muted text-sm" id="upload-keep-open" hidden>{{ _('Keep this page open until the upload finishes.') }}</span>
       </div>
+      <div class="card failed-card stack-sm" id="video-failed" hidden>
+        <div class="file-row">
+          <span class="thumb" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg></span>
+          <span class="file-name" id="failed-name"></span>
+          <span class="text-danger text-bold">{{ _('Upload failed') }}</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="retry-upload">{{ _('Try again') }}</button>
+      </div>
       <p class="field-error" id="video-error" role="alert" hidden></p>
     </div>
     <div class="form-actions">
-      <a class="btn btn-secondary" href="{{ url_for('main.index') }}">{{ _('Cancel') }}</a>
+      <a class="btn btn-secondary" id="cancel-link" href="{{ url_for('main.index') }}">{{ _('Cancel') }}</a>
       <button class="btn btn-secondary" type="button" id="cancel-upload" hidden>{{ _('Cancel upload') }}</button>
+      <button class="btn btn-secondary" type="button" id="remove-video" hidden>{{ _('Remove video') }}</button>
       <button class="btn btn-primary" type="submit" id="publish"{% if not ((form.body.data or '').strip() or video_ready) %} disabled{% endif %}>{{ _('Publish') }}</button>
+      <button class="btn btn-primary" type="submit" id="publish-without-video" hidden>{{ _('Publish without video') }}</button>
     </div>
     <span class="field-hint" id="publish-wait" hidden>{{ _('Publish turns on when the video has finished uploading.') }}</span>
   </form>
@@ -77,14 +88,29 @@
       uploading: {{ _('Uploading')|tojson }},
       optionalLabel: {{ _('Post text (optional with a video)')|tojson }},
       tooLarge: {{ _('That video is too large. Choose a smaller one.')|tojson }},
-      failed: {{ _('The video could not be uploaded. Try again.')|tojson }}
+      networkFailed: {{ _("Your video didn't upload because the connection dropped. Your text is safe. Try again, or post without the video.")|tojson }},
+      fileFailed: {{ _("We couldn't read %(name)s. Try again, or remove it and choose a different MP4 or MOV file. Your text is safe.", name='{name}')|tojson }}
     };
+    const uploadError = document.getElementById('upload-error');
+    const failedCard = document.getElementById('video-failed');
+    const failedName = document.getElementById('failed-name');
+    const retryBtn = document.getElementById('retry-upload');
+    const removeBtn = document.getElementById('remove-video');
+    const publishWithout = document.getElementById('publish-without-video');
+    const cancelLink = document.getElementById('cancel-link');
+    let failed = false;
+    let lastFile = null;
     let uploading = false;
     let uploaded = tokenInput.value !== '';
     let xhr = null;
 
     function sync() {
       const hasText = box.value.trim().length > 0;
+      publish.hidden = failed;
+      cancelLink.hidden = failed;
+      removeBtn.hidden = !failed;
+      publishWithout.hidden = !failed;
+      publishWithout.disabled = !hasText;
       publish.disabled = uploading || (!hasText && !uploaded);
       if (uploading) { publish.setAttribute('aria-describedby', 'publish-wait'); }
       else { publish.removeAttribute('aria-describedby'); }
@@ -108,8 +134,34 @@
       sync();
     }
 
+    function hideFailed() {
+      failed = false;
+      uploadError.hidden = true;
+      failedCard.hidden = true;
+      sync();
+    }
+
+    function showFailed(kind) {
+      failed = true;
+      uploading = false;
+      uploaded = false;
+      tokenInput.value = '';
+      attached.hidden = true;
+      dropzone.hidden = true;
+      failedName.textContent = lastFile ? lastFile.name : '';
+      failedCard.hidden = false;
+      uploadError.textContent = kind === 'network'
+        ? text.networkFailed
+        : text.fileFailed.replace('{name}', lastFile ? lastFile.name : '');
+      uploadError.hidden = false;
+      sync();
+      uploadError.focus();
+    }
+
     function startUpload(file) {
       errorBox.hidden = true;
+      lastFile = file;
+      hideFailed();
       if (file.size > maxBytes) {
         errorBox.textContent = text.tooLarge;
         errorBox.hidden = false;
@@ -147,16 +199,12 @@
           done.hidden = false;
           sync();
         } else {
-          showDefault();
-          errorBox.textContent = this.status === 413 ? text.tooLarge : (data.error || text.failed);
-          errorBox.hidden = false;
+          showFailed('file');
         }
       };
       xhr.onerror = function () {
         xhr = null;
-        showDefault();
-        errorBox.textContent = text.failed;
-        errorBox.hidden = false;
+        showFailed('network');
       };
       const data = new FormData();
       data.append('video', file);
@@ -176,6 +224,13 @@
     document.getElementById('choose-video').addEventListener('click', function () { fileInput.click(); });
     fileInput.addEventListener('change', function () { if (fileInput.files.length) { startUpload(fileInput.files[0]); } });
     cancelBtn.addEventListener('click', cancelUpload);
+    retryBtn.addEventListener('click', function () { if (lastFile) { startUpload(lastFile); } });
+    removeBtn.addEventListener('click', function () {
+      hideFailed();
+      lastFile = null;
+      showDefault();
+    });
+    publishWithout.addEventListener('click', function () { tokenInput.value = ''; });
     box.addEventListener('input', sync);
     sync();
   })();

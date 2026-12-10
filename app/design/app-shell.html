@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microblog app shell</title>
+  <link rel="stylesheet" href="../static/design-system/tokens.css">
+  <link rel="stylesheet" href="prototype-utils.css">
+  <style>
+    [data-arc-shell] { min-height: 100vh; display: flex; flex-direction: column; max-width: 100%; }
+    .shell-header { background: var(--color-bg); border-bottom: var(--border-width) solid var(--color-border); }
+    .shell-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); }
+    .shell-title { margin: 0; font-size: var(--font-size-lg); }
+    .shell-brand {
+      display: inline-flex; align-items: center; min-height: var(--size-control, 2.75rem); min-width: var(--size-control, 2.75rem);
+      font-weight: var(--font-weight-bold); font-size: var(--font-size-lg); color: var(--color-fg); text-decoration: none;
+    }
+    .shell-toggle { min-height: var(--size-control, 2.75rem); min-width: var(--size-control, 2.75rem); }
+    .shell-search .input { min-height: var(--size-control, 2.75rem); }
+    .shell-bar > .btn { min-height: var(--size-control, 2.75rem); min-width: var(--size-control, 2.75rem); }
+    .shell-nav { flex-basis: 100%; }
+    .shell-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+    .shell-link {
+      display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-control, 2.75rem); padding: 0 var(--space-3, 1rem);
+      color: var(--color-fg); text-decoration: none; border-radius: var(--radius-md);
+    }
+    .shell-link:hover { background: var(--color-bg-subtle); color: var(--color-fg); }
+    .shell-link:focus-visible { outline: var(--border-width-strong) solid var(--color-primary); outline-offset: var(--border-width-strong); }
+    .shell-link[aria-current="page"] { color: var(--color-primary); font-weight: var(--font-weight-bold); background: var(--color-info-bg); }
+    .shell-search { flex-basis: 100%; }
+    .shell-main { flex: 1; padding-block: var(--space-4); }
+    .shell-footer { border-top: var(--border-width) solid var(--color-border); background: var(--color-bg-subtle); padding-block: var(--space-3); }
+    .shell-footer nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3, 1rem); }
+    .shell-footer nav a { display: inline-flex; align-items: center; min-height: var(--size-control, 2.75rem); min-width: var(--size-control, 2.75rem); }
+    @media (min-width: 48em) {
+      .shell-toggle { display: none; }
+      .shell-nav { flex-basis: auto; order: 2; display: block !important; }
+      .shell-nav ul { flex-direction: row; align-items: center; }
+      .shell-search { flex-basis: auto; order: 3; flex: 1; max-width: var(--size-grid-min); }
+    }
+  </style>
+</head>
+<body>
+  <div data-arc-shell>
+    <header class="shell-header" data-arc-shell-part="header">
+      <div class="container shell-bar">
+        <h1 class="shell-title"><a class="shell-brand" href="#">Microblog</a></h1>
+        <button class="btn btn-secondary btn-icon shell-toggle" type="button" data-toggle="main-nav" aria-controls="main-nav" aria-label="Menu">&#9776;</button>
+        <nav class="shell-nav" id="main-nav" aria-label="Main" data-arc-shell-part="nav" hidden>
+          <ul>
+            <li><a class="shell-link" href="#" data-nav-key="home">Home</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="explore">Explore</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="messages">Messages <span class="badge badge-danger">3</span></a></li>
+            <li><a class="shell-link" href="#" data-nav-key="profile">Profile</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="account">Logout</a></li>
+          </ul>
+        </nav>
+        <form class="shell-search" role="search" onsubmit="return false">
+          <label class="visually-hidden" for="shell-q">Search</label>
+          <input class="input" id="shell-q" type="search" placeholder="Search">
+        </form>
+        <a class="btn btn-primary" href="#" data-nav-key="new-post">New post</a>
+      </div>
+    </header>
+    <main class="shell-main">
+      <div class="container" data-arc-content></div>
+    </main>
+    <footer class="shell-footer" data-arc-shell-part="footer">
+      <div class="container cluster cluster-between text-sm text-muted">
+        <span>Microblog</span>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

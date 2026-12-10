@@ -1,4 +1,24 @@
 commands:
-  test: python3 -m unittest discover -s . -p 'test_*.py'
+  test: (python3 -m unittest discover -s . -p 'test_*.py') && (cd app && PYTHONPATH=src .venv/bin/pytest)
+  build: cd app && sh scripts/build.sh
+  devloop: cd app && PYTHONPATH=src .venv/bin/pytest -q -x
+  test_fast_args: --lf --no-header
 package_install_commands:
   pip: pip install {requirement}
+  uv: uv add {requirement}
+components:
+  comp_web_ui:
+    mode: local
+    test_command: cd app && PYTHONPATH=src .venv/bin/pytest
+    build_command: cd app && sh scripts/build.sh
+    start_command: cd app && .venv/bin/flask --app src/web_ui run --host {host} --port {port}
+    devloop_command: cd app && PYTHONPATH=src .venv/bin/pytest -q -x
+    port_env: COMP_WEB_UI_PORT
+    base_port: 8080
+    ready_check:
+      url: http://localhost:{port}/
+    primary: true
+    install_command: cd app && uv add {requirement}
+setup_command: cd app && uv sync
+toolchain:
+  python: '3.12'

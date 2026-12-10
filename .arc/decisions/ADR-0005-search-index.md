@@ -5,19 +5,47 @@ title: Search Index
 status: accepted
 superseded_by: null
 component_id: comp_search_index
-responsibility: Full-text index of posts, enabled in production; runs on Elasticsearch
-  (managed). The code stays optional when ELASTICSEARCH_URL is unset.
+responsibility: Optional full-text index of posts, run on Elasticsearch; the app skips
+  search when ELASTICSEARCH_URL is unset.
 kind: infrastructure
-split_reason: backing service the project uses but doesn't build
-evidence: recommended default, accepted by the human without review
+split_reason: Elasticsearch is a backing service the project uses but does not build.
+rule: 'Search is optional: the Flask service must work, without search results, when
+  no search index is configured.'
+evidence:
+- type: scan
+  ref: app/search.py
+- type: scan
+  ref: config.py
+basis: derived
+draft_key: components|search index
 ---
 
 ## Context
 
-recommended default, accepted by the human without review
+Kept separate because Elasticsearch is a backing service the project uses but does not build.
+
+Grounded in the codebase scan (app/search.py), the codebase scan (config.py).
 
 ## Decision
 
-Full-text index of posts, enabled in production; runs on Elasticsearch (managed). The code stays optional when ELASTICSEARCH_URL is unset.
+**Rule.** Search is optional: the Flask service must work, without search results, when no search index is configured.
 
-Kept separate because backing service the project uses but doesn't build.
+Optional full-text index of posts, run on Elasticsearch; the app skips search when ELASTICSEARCH_URL is unset.
+
+## Alternatives considered
+
+The draft recorded none for this component.
+
+## Consequences
+
+The draft recorded none for this component.
+
+## Revisit when
+
+The reason it is kept separate no longer holds (Elasticsearch is a backing service the project uses but does not build).
+
+## Evidence
+
+Basis: derived.
+- scan: app/search.py
+- scan: config.py

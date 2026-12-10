@@ -1,0 +1,286 @@
+schema: 1
+revision: 1
+based_on:
+  revision: null
+  ref: ''
+provenance:
+  source: architecture-bootstrap
+  work_item_id: MICROBLOG-CHORE-002
+  run_id: run_70bdb2619839
+  ref: run:run_70bdb2619839
+nodes:
+- id: component:job-queue
+  name: Job Queue
+  kind: infrastructure
+  layer: services
+  zone: data
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Holds background jobs (e.g. post export) for the worker; runs on Redis through RQ queue
+    'microblog-tasks'.
+  serves: []
+  rule: Background work is enqueued on the 'microblog-tasks' RQ queue in Redis, never run inside a web
+    request.
+  adrs:
+  - ADR-0003
+  status: existing
+  external: false
+- id: component:microblog-chore-002-microblog
+  name: Microblog Chore 002 Microblog
+  kind: api_service
+  layer: apis
+  zone: application
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: .
+  owner: ''
+  tech: {}
+  responsibility: 'The Flask application at the repository root: serves the microblog''s HTML pages and
+    its JSON API (/api, token auth), handles own-account sign-in, posts, comments, follows, messages and
+    video uploads (stored on local disk), and enqueues background jobs. Packaged with the root Dockerfile
+    and run by gunicorn.'
+  serves: []
+  rule: One Flask service serves both the web pages and the JSON API; it reaches data, queue, search and
+    mail only through its configured URLs.
+  adrs:
+  - ADR-0001
+  status: existing
+  external: false
+- id: component:microsoft-translator
+  name: Microsoft Translator
+  kind: managed_service
+  layer: services
+  zone: external
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Hosted translation API used to translate posts on demand.
+  serves: []
+  rule: Post translation calls the hosted Microsoft Translator API with the key from MS_TRANSLATOR_KEY.
+  adrs:
+  - ADR-0006
+  status: existing
+  external: false
+- id: component:relational-database
+  name: Relational Database
+  kind: infrastructure
+  layer: services
+  zone: data
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Stores users, posts, comments, followers, messages, notifications and task records;
+    schema managed by Alembic migrations in migrations/. Runs on PostgreSQL, chosen through DATABASE_URL.
+  serves: []
+  rule: Only the Flask service and the Task Worker read or write the PostgreSQL database, and schema changes
+    go through Alembic migrations.
+  adrs:
+  - ADR-0002
+  status: existing
+  external: false
+- id: component:search-index
+  name: Search Index
+  kind: infrastructure
+  layer: services
+  zone: data
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Optional full-text index of posts, run on Elasticsearch; the app skips search when ELASTICSEARCH_URL
+    is unset.
+  serves: []
+  rule: 'Search is optional: the Flask service must work, without search results, when no search index
+    is configured.'
+  adrs:
+  - ADR-0005
+  status: existing
+  external: false
+- id: component:smtp-mail-server
+  name: SMTP Mail Server
+  kind: managed_service
+  layer: services
+  zone: external
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Outbound email service for password resets, post exports and error alerts, configured
+    through MAIL_* settings.
+  serves: []
+  rule: All email is sent through the SMTP server configured in MAIL_* settings.
+  adrs:
+  - ADR-0007
+  status: existing
+  external: false
+- id: component:task-worker
+  name: Task Worker
+  kind: worker
+  layer: workers
+  zone: application
+  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  directory: apps/task-worker
+  owner: ''
+  tech: {}
+  responsibility: Runs queued background jobs from app/tasks.py (such as exporting a user's posts and
+    emailing the result) with `rq worker microblog-tasks`.
+  serves: []
+  rule: Queued jobs are executed only by the RQ worker process, which shares the application's code and
+    database.
+  adrs:
+  - ADR-0004
+  status: existing
+  external: false
+- id: external:microsoft-translator-api
+  name: Microsoft Translator Api
+  kind: external_system
+  layer: other
+  zone: external
+  repo: ''
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: ''
+  serves: []
+  rule: ''
+  adrs: []
+  status: existing
+  external: true
+- id: external:smtp-mail-server
+  name: Smtp Mail Server
+  kind: external_system
+  layer: other
+  zone: external
+  repo: ''
+  directory: ''
+  owner: ''
+  tech: {}
+  responsibility: Outbound email service for password resets, post exports and error alerts, configured
+    through MAIL_* settings.
+  serves: []
+  rule: ''
+  adrs: []
+  status: existing
+  external: true
+edges:
+- id: component:microblog-chore-002-microblog>component:job-queue
+  from: component:microblog-chore-002-microblog
+  to: component:job-queue
+  kind: async
+  protocol: redis
+  direction: forward
+  label: job payload
+  status: planned
+  adrs:
+  - ADR-0001
+  - ADR-0003
+- id: component:microblog-chore-002-microblog>component:microsoft-translator
+  from: component:microblog-chore-002-microblog
+  to: component:microsoft-translator
+  kind: sync
+  protocol: http
+  direction: forward
+  label: HTTPS/JSON
+  status: planned
+  adrs:
+  - ADR-0001
+  - ADR-0006
+- id: component:microblog-chore-002-microblog>component:relational-database
+  from: component:microblog-chore-002-microblog
+  to: component:relational-database
+  kind: shared-storage
+  protocol: ''
+  direction: forward
+  label: SQL
+  status: planned
+  adrs:
+  - ADR-0001
+  - ADR-0002
+- id: component:microblog-chore-002-microblog>component:search-index
+  from: component:microblog-chore-002-microblog
+  to: component:search-index
+  kind: sync
+  protocol: http
+  direction: forward
+  label: HTTPS/JSON
+  status: planned
+  adrs:
+  - ADR-0001
+  - ADR-0005
+- id: component:microblog-chore-002-microblog>component:smtp-mail-server
+  from: component:microblog-chore-002-microblog
+  to: component:smtp-mail-server
+  kind: sync
+  protocol: smtp
+  direction: forward
+  label: SMTP
+  status: planned
+  adrs:
+  - ADR-0001
+  - ADR-0007
+- id: component:microblog-chore-002-microblog>external:microsoft-translator-api
+  from: component:microblog-chore-002-microblog
+  to: external:microsoft-translator-api
+  kind: sync
+  protocol: http
+  direction: forward
+  label: ''
+  status: existing
+  adrs:
+  - ADR-0001
+- id: component:microblog-chore-002-microblog>external:smtp-mail-server
+  from: component:microblog-chore-002-microblog
+  to: external:smtp-mail-server
+  kind: sync
+  protocol: smtp
+  direction: forward
+  label: ''
+  status: existing
+  adrs:
+  - ADR-0001
+- id: component:task-worker>component:job-queue
+  from: component:task-worker
+  to: component:job-queue
+  kind: async
+  protocol: redis
+  direction: forward
+  label: job payload
+  status: planned
+  adrs:
+  - ADR-0003
+  - ADR-0004
+- id: component:task-worker>component:relational-database
+  from: component:task-worker
+  to: component:relational-database
+  kind: shared-storage
+  protocol: ''
+  direction: forward
+  label: SQL
+  status: planned
+  adrs:
+  - ADR-0002
+  - ADR-0004
+- id: component:task-worker>component:smtp-mail-server
+  from: component:task-worker
+  to: component:smtp-mail-server
+  kind: sync
+  protocol: smtp
+  direction: forward
+  label: SMTP
+  status: planned
+  adrs:
+  - ADR-0004
+  - ADR-0007
+boundaries: []
+history:
+- revision: 1
+  based_on:
+    revision: null
+    ref: ''
+  source: architecture-bootstrap
+  work_item_id: MICROBLOG-CHORE-002
+  run_id: run_70bdb2619839
+  ref: run:run_70bdb2619839

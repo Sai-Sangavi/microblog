@@ -63,6 +63,18 @@ components:
         libraries: Flask-SQLAlchemy, Flask-Migrate, Flask-Login, gunicorn
         package_manager: pip
         testing_tool_unit: unittest
+  comp_web_ui:
+    name: Web UI
+    repo_ref: conn-github-389eab39046840a08f026dc821bf2e85
+    kind: web_ui
+    directory: app
+    zone: application
+    rule: The Jinja templates and static CSS under app/ are the web interface; the
+      Flask service renders them.
+    stack:
+      choices:
+        language: Python
+        framework: Flask
   comp_relational_database:
     name: Relational Database
     repo_ref: conn-github-389eab39046840a08f026dc821bf2e85

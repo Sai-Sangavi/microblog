@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microblog style guide</title>
+  <link rel="stylesheet" href="../static/design-system/tokens.css">
+  <link rel="stylesheet" href="prototype-utils.css">
+  <style>
+    .sg { max-width: var(--size-container); margin-inline: auto; padding: var(--space-4) var(--space-3); }
+    .sg section { margin-block: var(--space-5); }
+    .sg h2 { border-bottom: var(--border-width) solid var(--color-border); padding-bottom: var(--space-1); margin-bottom: var(--space-3); }
+    .sw { display: flex; align-items: center; gap: var(--space-2); }
+    .sw-chip { flex: none; width: var(--size-control); height: var(--size-control); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+    .sw-name { font-family: var(--font-family-mono); font-size: var(--font-size-sm); overflow-wrap: anywhere; }
+    .bar { background: var(--color-primary); height: var(--space-3); }
+    .frame { position: relative; min-height: var(--size-frame); overflow: hidden; border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3); background: var(--color-bg-subtle); }
+    .frame .backdrop, .frame .modal, .frame .drawer, .frame .toast { position: absolute; }
+    .frame .modal { max-height: calc(100% - var(--space-4)); }
+    .frame-menu { min-height: var(--size-frame); }
+    .frame-menu .dropdown-menu { position: static; display: block; }
+    .sample { display: block; margin-bottom: var(--space-1); color: var(--color-fg-muted); font-size: var(--font-size-sm); }
+    .tt-frame { padding: var(--space-6) var(--space-3) var(--space-3); }
+    .guidelines li { margin-bottom: var(--space-2); }
+  </style>
+</head>
+<body>
+<div class="sg stack-lg stack">
+  <header>
+    <h1>Microblog style guide</h1>
+    <p class="alert alert-info">Adopted, not redesigned: tokens come from <code>app/static/design-system/tokens.css</code> (97 tokens, project-owned). Authored for this review: <code>prototype-utils.css</code>, <code>UI-GUIDELINES.md</code>, <code>style-guide.html</code> and <code>app-shell.html</code>, all in <code>app/design/</code>. The shell is shown in <a href="app-shell.html">app-shell.html</a>.</p>
+  </header>
+
+  <section>
+    <h2>Brand assets</h2>
+    <ul>
+      <li><code>app/static/design-system/tokens.css</code> — CSS custom properties (colors, spacing, type, sizes, motion, component tokens).</li>
+    </ul>
+    <p class="text-muted">No logo or icon files were found; the wordmark is "Microblog" in <code>--font-family-base</code>, bold.</p>
+    <p class="text-bold text-lg">Microblog</p>
+  </section>
+
+  <section>
+    <h2>Color tokens</h2>
+    <div class="grid">
+      <div class="sw"><span class="sw-chip" style="background:var(--color-fg)"></span><span class="sw-name">--color-fg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-fg-muted)"></span><span class="sw-name">--color-fg-muted</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-bg)"></span><span class="sw-name">--color-bg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-bg-subtle)"></span><span class="sw-name">--color-bg-subtle</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-border)"></span><span class="sw-name">--color-border</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-border-strong)"></span><span class="sw-name">--color-border-strong</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-primary)"></span><span class="sw-name">--color-primary</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-primary-hover)"></span><span class="sw-name">--color-primary-hover</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-on-primary)"></span><span class="sw-name">--color-on-primary</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-danger)"></span><span class="sw-name">--color-danger</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-danger-hover)"></span><span class="sw-name">--color-danger-hover</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-danger-bg)"></span><span class="sw-name">--color-danger-bg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-success)"></span><span class="sw-name">--color-success</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-success-bg)"></span><span class="sw-name">--color-success-bg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-warning)"></span><span class="sw-name">--color-warning</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-warning-bg)"></span><span class="sw-name">--color-warning-bg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-info)"></span><span class="sw-name">--color-info</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-info-bg)"></span><span class="sw-name">--color-info-bg</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-scrim)"></span><span class="sw-name">--color-scrim</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Spacing tokens</h2>
+    <div class="stack stack-sm">
+      <div class="sw"><span class="bar" style="width:var(--space-1)"></span><span class="sw-name">--space-1</span></div>
+      <div class="sw"><span class="bar" style="width:var(--space-2)"></span><span class="sw-name">--space-2</span></div>
+      <div class="sw"><span class="bar" style="width:var(--space-3)"></span><span class="sw-name">--space-3</span></div>
+      <div class="sw"><span class="bar" style="width:var(--space-4)"></span><span class="sw-name">--space-4</span></div>
+      <div class="sw"><span class="bar" style="width:var(--space-5)"></span><span class="sw-name">--space-5</span></div>
+      <div class="sw"><span class="bar" style="width:var(--space-6)"></span><span class="sw-name">--space-6</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Radius, border and opacity tokens</h2>
+    <div class="cluster cluster-lg">
+      <div class="sw"><span class="sw-chip" style="border-radius:var(--radius-sm)"></span><span class="sw-name">--radius-sm</span></div>
+      <div class="sw"><span class="sw-chip" style="border-radius:var(--radius-md)"></span><span class="sw-name">--radius-md</span></div>
+      <div class="sw"><span class="sw-chip" style="border-radius:var(--radius-lg)"></span><span class="sw-name">--radius-lg</span></div>
+      <div class="sw"><span class="sw-chip" style="border-radius:var(--radius-full)"></span><span class="sw-name">--radius-full</span></div>
+    </div>
+    <div class="cluster cluster-lg">
+      <div class="sw"><span class="sw-chip" style="border-width:var(--border-width);border-color:var(--color-fg)"></span><span class="sw-name">--border-width</span></div>
+      <div class="sw"><span class="sw-chip" style="border-width:var(--border-width-strong);border-color:var(--color-fg)"></span><span class="sw-name">--border-width-strong</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-fg);opacity:var(--opacity-disabled)"></span><span class="sw-name">--opacity-disabled</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-scrim);opacity:var(--opacity-scrim)"></span><span class="sw-name">--opacity-scrim</span></div>
+      <div class="sw"><span class="sw-chip" style="background:var(--color-fg);opacity:var(--opacity-skeleton)"></span><span class="sw-name">--opacity-skeleton</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography tokens</h2>
+    <p style="font-size:var(--font-size-sm)"><span class="sw-name">--font-size-sm</span> The quick brown fox jumps over the lazy dog.</p>
+    <p style="font-size:var(--font-size-md)"><span class="sw-name">--font-size-md</span> The quick brown fox jumps over the lazy dog.</p>
+    <p style="font-size:var(--font-size-lg)"><span class="sw-name">--font-size-lg</span> The quick brown fox jumps over the lazy dog.</p>
+    <p style="font-size:var(--font-size-xl)"><span class="sw-name">--font-size-xl</span> The quick brown fox.</p>
+    <p style="font-family:var(--font-family-base)"><span class="sw-name">--font-family-base</span> Sans-serif system UI text.</p>
+    <p style="font-family:var(--font-family-mono)"><span class="sw-name">--font-family-mono</span> monospace text 0123</p>
+    <p style="font-weight:var(--font-weight-regular)"><span class="sw-name">--font-weight-regular</span> Regular weight</p>
+    <p style="font-weight:var(--font-weight-medium)"><span class="sw-name">--font-weight-medium</span> Medium weight</p>
+    <p style="font-weight:var(--font-weight-bold)"><span class="sw-name">--font-weight-bold</span> Bold weight</p>
+    <p style="line-height:var(--line-height-base)"><span class="sw-name">--line-height-base</span> Base line height sample that wraps across more than one line when the viewport is narrow enough to need it.</p>
+    <p style="line-height:var(--line-height-tight)"><span class="sw-name">--line-height-tight</span> Tight line height sample that wraps across more than one line when the viewport is narrow enough to need it.</p>
+  </section>
+
+  <section>
+    <h2>Size, layering and motion tokens</h2>
+    <div class="stack stack-sm">
+      <div class="sw"><span class="bar" style="width:var(--size-control-sm)"></span><span class="sw-name">--size-control-sm</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-control)"></span><span class="sw-name">--size-control</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-control-lg)"></span><span class="sw-name">--size-control-lg</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-avatar-sm)"></span><span class="sw-name">--size-avatar-sm</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-avatar)"></span><span class="sw-name">--size-avatar</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-avatar-lg)"></span><span class="sw-name">--size-avatar-lg</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-check)"></span><span class="sw-name">--size-check</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-switch-width)"></span><span class="sw-name">--size-switch-width</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-switch-height)"></span><span class="sw-name">--size-switch-height</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-switch-knob)"></span><span class="sw-name">--size-switch-knob</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-spinner)"></span><span class="sw-name">--size-spinner</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-skeleton-line)"></span><span class="sw-name">--size-skeleton-line</span></div>
+      <div class="sw"><span class="bar" style="width:var(--size-textarea-min)"></span><span class="sw-name">--size-textarea-min</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-menu-min),100%)"></span><span class="sw-name">--size-menu-min</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-tooltip-max),100%)"></span><span class="sw-name">--size-tooltip-max</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-toast),100%)"></span><span class="sw-name">--size-toast</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-drawer),100%)"></span><span class="sw-name">--size-drawer</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-modal),100%)"></span><span class="sw-name">--size-modal</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-grid-min),100%)"></span><span class="sw-name">--size-grid-min</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-container),100%)"></span><span class="sw-name">--size-container</span></div>
+      <div class="sw"><span class="bar" style="width:min(var(--size-frame),100%)"></span><span class="sw-name">--size-frame</span></div>
+    </div>
+    <p class="text-muted text-sm">Layering: <code>--z-dropdown</code> 10, <code>--z-backdrop</code> 20, <code>--z-modal</code> 30, <code>--z-toast</code> 40. Motion: <code>--motion-spin</code> 0.8 and <code>--motion-pulse</code> 1.5 (seconds, shown by the spinner and skeleton below).</p>
+  </section>
+
+  <section>
+    <h2>Component tokens</h2>
+    <div class="cluster">
+      <span class="sw-name">--button-primary-*</span>
+      <span class="sw-name">--button-secondary-*</span>
+      <span class="sw-name">--button-ghost-*</span>
+      <span class="sw-name">--button-danger-*</span>
+      <span class="sw-name">--button-default-radius / -padding-x / -gap</span>
+      <span class="sw-name">--card-default-*</span>
+      <span class="sw-name">--input-default-*</span>
+      <span class="sw-name">--input-invalid-border</span>
+    </div>
+    <div class="cluster" style="margin-top:var(--space-2)">
+      <span class="sw"><span class="sw-chip" style="background:var(--button-primary-background)"></span><span class="sw-name">primary bg</span></span>
+      <span class="sw"><span class="sw-chip" style="background:var(--button-primary-hover-background)"></span><span class="sw-name">primary hover</span></span>
+      <span class="sw"><span class="sw-chip" style="background:var(--button-secondary-hover-background)"></span><span class="sw-name">secondary hover</span></span>
+      <span class="sw"><span class="sw-chip" style="background:var(--button-danger-background)"></span><span class="sw-name">danger bg</span></span>
+      <span class="sw"><span class="sw-chip" style="background:var(--button-danger-hover-background)"></span><span class="sw-name">danger hover</span></span>
+      <span class="sw"><span class="sw-chip" style="border-color:var(--input-default-border)"></span><span class="sw-name">input border</span></span>
+      <span class="sw"><span class="sw-chip" style="border-color:var(--input-invalid-border)"></span><span class="sw-name">input invalid</span></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Layout helpers and text utilities</h2>
+    <span class="sample">.stack / .stack-sm / .stack-lg</span>
+    <div class="stack"><div class="card">One</div><div class="card">Two</div></div>
+    <span class="sample">.cluster / .cluster-lg / .cluster-between</span>
+    <div class="cluster cluster-between"><span class="badge">Left</span><span class="badge">Right</span></div>
+    <span class="sample">.grid</span>
+    <div class="grid"><div class="card">A</div><div class="card">B</div><div class="card">C</div></div>
+    <span class="sample">.container (max <code>--size-container</code>)</span>
+    <div class="container card">Container</div>
+    <p><span class="text-muted">.text-muted</span> · <span class="text-sm">.text-sm</span> · <span class="text-lg">.text-lg</span> · <span class="text-bold">.text-bold</span> · <span class="text-danger">.text-danger</span> · <span class="visually-hidden">hidden</span>.visually-hidden (invisible)</p>
+  </section>
+
+  <section>
+    <h2>Buttons</h2>
+    <div class="cluster">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-danger">Danger</button>
+    </div>
+    <p class="sample">Disabled</p>
+    <div class="cluster">
+      <button class="btn btn-primary" disabled>Primary</button>
+      <button class="btn btn-secondary" disabled>Secondary</button>
+      <button class="btn btn-ghost" disabled>Ghost</button>
+      <button class="btn btn-danger" disabled>Danger</button>
+    </div>
+    <p class="sample">Sizes (.btn-sm, default, .btn-lg) and icon-only (.btn-icon)</p>
+    <div class="cluster">
+      <button class="btn btn-primary btn-sm">Small</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary btn-lg">Large</button>
+      <button class="btn btn-secondary btn-icon btn-sm" aria-label="Like">&#9825;</button>
+      <button class="btn btn-secondary btn-icon" aria-label="Like">&#9825;</button>
+      <button class="btn btn-secondary btn-icon btn-lg" aria-label="Like">&#9825;</button>
+    </div>
+    <p class="sample">Focus-visible: tab to any button to see the ring.</p>
+  </section>
+
+  <section>
+    <h2>Form controls</h2>
+    <div class="grid">
+      <div class="field"><label for="f1">Username</label><input class="input" id="f1" placeholder="susan"><span class="field-hint">Shown on your profile.</span></div>
+      <div class="field"><label for="f2">Email (invalid)</label><input class="input is-invalid" id="f2" value="nope"><span class="field-error">Enter a valid email address.</span></div>
+      <div class="field"><label for="f3">Disabled</label><input class="input" id="f3" value="Locked" disabled></div>
+      <div class="field"><label for="f4">Post</label><textarea class="textarea" id="f4" placeholder="Say something"></textarea></div>
+      <div class="field"><label for="f5">Textarea (invalid)</label><textarea class="textarea is-invalid" id="f5"></textarea><span class="field-error">Say something first.</span></div>
+      <div class="field"><label for="f6">Language</label><select class="select" id="f6"><option>English</option><option>Español</option></select></div>
+      <div class="field"><label for="f7">Select (invalid)</label><select class="select is-invalid" id="f7"><option>Choose…</option></select></div>
+      <div class="field"><label for="f8">Select (disabled)</label><select class="select" id="f8" disabled><option>English</option></select></div>
+    </div>
+    <div class="cluster cluster-lg" style="margin-top:var(--space-3)">
+      <label class="choice"><input class="checkbox" type="checkbox"> Checkbox</label>
+      <label class="choice"><input class="checkbox" type="checkbox" checked> Checked</label>
+      <label class="choice"><input class="checkbox is-invalid" type="checkbox"> Invalid</label>
+      <label class="choice"><input class="checkbox" type="checkbox" disabled> Disabled</label>
+      <label class="choice"><input class="radio" type="radio" name="r1"> Radio</label>
+      <label class="choice"><input class="radio" type="radio" name="r1" checked> Selected</label>
+      <label class="choice"><input class="radio" type="radio" name="r2" disabled> Disabled</label>
+      <label class="choice"><input class="switch" type="checkbox" role="switch"> Switch off</label>
+      <label class="choice"><input class="switch" type="checkbox" role="switch" checked> Switch on</label>
+      <label class="choice"><input class="switch" type="checkbox" role="switch" disabled> Disabled</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dropdown and menu</h2>
+    <div class="frame frame-menu stack">
+      <div class="dropdown">
+        <button class="btn btn-secondary" type="button" data-menu="dd1" aria-haspopup="menu">Sort by</button>
+        <div class="dropdown-menu" id="dd1" role="menu">
+          <button class="dropdown-item" role="menuitemradio" aria-checked="true">Newest</button>
+          <button class="dropdown-item" role="menuitemradio" aria-checked="false">Oldest</button>
+          <button class="dropdown-item" role="menuitem" aria-disabled="true">Popular (soon)</button>
+          <button class="dropdown-item is-danger" role="menuitem">Delete</button>
+        </div>
+      </div>
+      <span class="sample">Open state, shown in place:</span>
+      <div class="dropdown">
+        <div class="dropdown-menu is-open" style="position:static" role="menu">
+          <button class="dropdown-item" role="menuitemradio" aria-checked="true">Newest (checked)</button>
+          <button class="dropdown-item" role="menuitemradio" aria-checked="false">Oldest</button>
+        </div>
+      </div>
+      <span class="sample">.menu (always visible):</span>
+      <ul class="menu"><li><a class="dropdown-item" href="#">Profile</a></li><li><a class="dropdown-item" href="#">Edit profile</a></li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabs, accordion, disclosure</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true">Posts</button>
+      <button class="tab" role="tab" aria-selected="false">Followers</button>
+      <button class="tab" role="tab" aria-selected="false">Following</button>
+      <button class="tab" role="tab" aria-selected="false" disabled>Disabled</button>
+    </div>
+    <div class="accordion" style="margin-top:var(--space-3)">
+      <details class="disclosure" open><summary>Open item</summary><p>Details for the open item.</p></details>
+      <details class="disclosure"><summary>Closed item</summary><p>Hidden details.</p></details>
+    </div>
+    <details class="disclosure" style="margin-top:var(--space-3)"><summary>Stand-alone disclosure</summary><p>More information.</p></details>
+  </section>
+
+  <section>
+    <h2>Card, badge, chip, avatar, divider</h2>
+    <div class="grid">
+      <div class="card stack stack-sm">
+        <div class="cluster"><span class="avatar avatar-sm">s</span><span class="card-title">susan</span><span class="text-muted text-sm">2 hours ago</span></div>
+        <p>A post inside a card.</p>
+        <div class="cluster"><button class="btn btn-ghost btn-sm">Reply</button><button class="btn btn-ghost btn-sm">Translate</button></div>
+      </div>
+    </div>
+    <p class="sample" style="margin-top:var(--space-3)">Badges</p>
+    <div class="cluster"><span class="badge">Default</span><span class="badge badge-neutral">Neutral</span><span class="badge badge-success">Success</span><span class="badge badge-warning">Warning</span><span class="badge badge-danger">Danger</span></div>
+    <p class="sample">Chips (unpressed, pressed)</p>
+    <div class="cluster"><button class="chip" aria-pressed="false">Following</button><button class="chip" aria-pressed="true">Mutual</button></div>
+    <p class="sample">Avatars (.avatar-sm, default, .avatar-lg)</p>
+    <div class="cluster"><span class="avatar avatar-sm">a</span><span class="avatar">jd</span><span class="avatar avatar-lg">mb</span></div>
+    <p class="sample">Divider</p>
+    <hr class="divider">
+  </section>
+
+  <section>
+    <h2>Overlays</h2>
+    <p class="text-muted text-sm">Each is open inside a framed box; in the product the kit toggles <code>[hidden]</code> and <code>.is-open</code>.</p>
+    <span class="sample">.modal + .backdrop</span>
+    <div class="frame">
+      <div class="backdrop is-open"></div>
+      <div class="modal is-open" role="dialog" aria-label="Delete post">
+        <h3>Delete this post?</h3>
+        <p>This cannot be undone.</p>
+        <div class="cluster"><button class="btn btn-danger">Delete</button><button class="btn btn-secondary">Cancel</button></div>
+      </div>
+    </div>
+    <span class="sample" style="margin-top:var(--space-3)">.drawer (right side)</span>
+    <div class="frame">
+      <div class="drawer is-open" role="dialog" aria-label="Details">
+        <h3>User details</h3>
+        <p>Secondary panel content.</p>
+        <button class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+    <span class="sample" style="margin-top:var(--space-3)">.toast</span>
+    <div class="frame">
+      <div class="toast is-open" role="status">Post published.</div>
+    </div>
+    <span class="sample" style="margin-top:var(--space-3)">.tooltip (inside .tooltip-anchor)</span>
+    <div class="frame tt-frame">
+      <span class="tooltip-anchor"><button class="btn btn-secondary">Hover me</button><span class="tooltip is-open" role="tooltip">Follow this user</span></span>
+    </div>
+    <span class="sample" style="margin-top:var(--space-3)">Hidden state: this modal has <code>[hidden]</code> and renders nothing.</span>
+    <div class="frame" style="min-height:0"><div class="modal" hidden>Hidden</div><span class="text-muted text-sm">(nothing to see)</span></div>
+  </section>
+
+  <section>
+    <h2>Feedback</h2>
+    <div class="stack stack-sm">
+      <div class="alert alert-info">Info: your changes are saved.</div>
+      <div class="alert alert-success">Success: you are now following susan.</div>
+      <div class="alert alert-warning">Warning: your session expires soon.</div>
+      <div class="alert alert-danger">Danger: the post could not be sent.</div>
+    </div>
+    <div class="empty-state" style="margin-top:var(--space-3)"><h3>No posts yet</h3><p>Write your first post.</p><button class="btn btn-primary">New post</button></div>
+    <p class="sample" style="margin-top:var(--space-3)">.skeleton</p>
+    <div class="stack stack-sm"><span class="skeleton"></span><span class="skeleton" style="width:60%"></span></div>
+    <p class="sample" style="margin-top:var(--space-3)">.spinner</p>
+    <span class="spinner" role="status" aria-label="Loading"></span>
+  </section>
+
+  <section class="guidelines">
+    <h2>UI guidelines</h2>
+
+    <h3>Navigation</h3>
+    <ul>
+      <li>The main navigation has these items, in this order: <strong>Home</strong> (<code>home</code>), <strong>Explore</strong> (<code>explore</code>), <strong>Messages</strong> (<code>messages</code>), <strong>Profile</strong> (<code>profile</code>) — they mirror the existing top bar, so returning users find everything where it was.</li>
+      <li><strong>New post</strong> is a primary <code>.btn .btn-primary</code> in the header, not a nav item (<code>data-nav-key="new-post"</code>), because posting is the product's main action and must be reachable from every screen.</li>
+      <li><strong>Login</strong> / <strong>Logout</strong> (<code>account</code>) sit at the far end of the header, apart from the section links, because they change session state rather than navigate content.</li>
+      <li>Search stays a single field in the header, because Explore and Home both rely on it as a quick route to people and posts.</li>
+      <li>Messages carries a <code>.badge .badge-danger</code> unread count, hidden when zero, because unread messages are the one thing users return for.</li>
+      <li>On small screens the navigation collapses behind a menu button (<code>.btn .btn-secondary .btn-icon</code>), because the nav has more items than fit at phone width.</li>
+      <li>Mark the current section with <code>aria-current="page"</code> only, because the shell styles that attribute.</li>
+    </ul>
+
+    <h3>Layout and density</h3>
+    <ul>
+      <li>Screens are a single column inside <code>.container</code> (<code>--size-container</code>), because the product is a reading feed, not a dashboard.</li>
+      <li>Group content with <code>.stack</code> (page level) and <code>.stack-sm</code> (inside a card); use <code>.cluster</code> for rows of actions, because these keep spacing on the <code>--space-*</code> scale.</li>
+      <li>Each post, comment and message is a <code>.card</code>, because the feed is a list of self-contained items.</li>
+      <li>Use <code>.grid</code> only for profile or search result collections, because the feed itself should stay a single readable column.</li>
+      <li>Keep density comfortable: controls use the default <code>--size-control</code> height, and <code>.btn-sm</code> is reserved for secondary actions inside a card (e.g. delete a comment), because primary touch targets should stay large on phones.</li>
+    </ul>
+
+    <h3>Component usage</h3>
+    <ul>
+      <li>One <code>.btn-primary</code> per view (Post, Save, Sign in); everything else is <code>.btn-secondary</code> or <code>.btn-ghost</code>, because the primary action should be obvious.</li>
+      <li>Destructive actions (delete post, delete account) use <code>.btn-danger</code> and confirm in a <code>.modal</code>, because deletion cannot be undone.</li>
+      <li>Forms use <code>.field</code> with a <code>.field-hint</code> or <code>.field-error</code> and <code>.is-invalid</code> on the control, because errors should appear next to the field that caused them.</li>
+      <li>Post and comment composition uses <code>.textarea</code>; language and similar choices use <code>.select</code>; notification preferences use <code>.switch</code>, because switches apply immediately while checkboxes wait for submit.</li>
+      <li>Flash messages from the server render as <code>.alert</code> (info/success/warning/danger); transient confirmations such as "Post published" use <code>.toast</code>, because flashes persist across page loads and toasts do not.</li>
+      <li>Profile sections (Posts / Followers / Following) use <code>.tabs</code>; per-post actions (edit, delete, translate) go in a <code>.dropdown</code>, because they would crowd the card header.</li>
+      <li>Author identity uses <code>.avatar</code> (<code>.avatar-sm</code> in comments, <code>.avatar-lg</code> on profile), because the avatar is how users recognise each other.</li>
+      <li>Follow state and counts use <code>.badge</code> or <code>.chip</code>, never custom pills, because those already carry the palette.</li>
+      <li>Empty feeds, inboxes and search results use <code>.empty-state</code> with a single <code>.btn-primary</code> that points to the next step, because new accounts start with nothing to show.</li>
+      <li>Loading content uses <code>.skeleton</code> for feed items and <code>.spinner</code> for in-place actions such as translation, because they match the shape of what is loading.</li>
+      <li>Use <code>.drawer</code> for secondary panels (e.g. user popup details) and <code>.modal</code> only for confirmations, because the feed should remain visible behind lightweight panels.</li>
+    </ul>
+
+    <h3>Theme</h3>
+    <ul>
+      <li>Light theme only, with <code>--color-bg</code> surfaces and <code>--color-primary</code> as the single accent, because the existing tokens define no dark variant.</li>
+      <li>Use the semantic colors (<code>--color-danger</code>, <code>--color-success</code>, <code>--color-warning</code>, <code>--color-info</code>) only for status, never for decoration, because users read them as meaning.</li>
+      <li>Do not introduce new colors, radii or fonts; stay with <code>--font-family-base</code>, because the system UI font keeps the feed fast and familiar.</li>
+    </ul>
+
+    <h3>Voice and tone</h3>
+    <ul>
+      <li>Plain, friendly copy: "Post", "Follow", "Sign in" — short verbs, sentence case, because it is a casual social product.</li>
+      <li>Use "post" (not "tweet" or "entry") and "followers" consistently, because the codebase and existing translations use these terms.</li>
+      <li>Error messages say what to fix ("Username is already taken"), not what went wrong internally, because users are posting from phones and need quick recovery.</li>
+      <li>Empty states are encouraging and name the next action ("Nothing here yet. Write your first post."), because they are the first impression for new users.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

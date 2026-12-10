@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microblog — style guide</title>
+  <link rel="stylesheet" href="../app/static/design-system/tokens.css">
+  <link rel="stylesheet" href="prototype-utils.css">
+  <style>
+    .sg { max-width: var(--size-container); margin-inline: auto; padding: var(--space-4) var(--space-3); }
+    .sg section { margin-top: var(--space-5); }
+    .sg h2 { padding-bottom: var(--space-2); border-bottom: var(--border-width) solid var(--color-border); margin-bottom: var(--space-3); }
+    .sg h3 { margin-top: var(--space-3); color: var(--color-fg-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+    .sg-swatches { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(var(--size-menu-min), 100%), 1fr)); }
+    .sg-swatch { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; font-size: var(--font-size-sm); }
+    .sg-chip { height: var(--size-control-lg); border-bottom: var(--border-width) solid var(--color-border); }
+    .sg-swatch code { display: block; padding: var(--space-1) var(--space-2); overflow-wrap: anywhere; }
+    .sg-swatch span { display: block; padding: 0 var(--space-2) var(--space-1); color: var(--color-fg-muted); }
+    .sg-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+    .sg-table th, .sg-table td { text-align: left; padding: var(--space-1) var(--space-2); border-bottom: var(--border-width) solid var(--color-border); vertical-align: middle; }
+    .sg-table td:first-child { overflow-wrap: anywhere; }
+    .sg-bar { display: block; max-width: 100%; height: var(--space-3); background: var(--color-primary); border-radius: var(--radius-sm); }
+    .sg-box { display: block; background: var(--color-info-bg); border: var(--border-width) solid var(--color-primary); }
+    .sg-frame { position: relative; overflow: hidden; min-height: var(--size-frame); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-3); background: var(--color-bg-subtle); }
+    .sg-frame .backdrop, .sg-frame .modal, .sg-frame .drawer, .sg-frame .toast { position: absolute; }
+    .sg-pad { padding-top: var(--space-5); }
+    .sg-demo { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); }
+    .sg-guidelines ul { padding-left: var(--space-4); }
+    .sg-guidelines li { margin-bottom: var(--space-2); }
+  </style>
+</head>
+<body>
+<div class="sg">
+  <h1>Microblog style guide</h1>
+  <div class="alert alert-info">
+    Adopted from the repository: <code>app/static/design-system/tokens.css</code> (the 97 tokens below, unchanged).
+    Components come from <code>design-system/prototype-utils.css</code>, the page frame from <code>design-system/app-shell.html</code>,
+    and the rules from <code>design-system/UI-GUIDELINES.md</code>.
+  </div>
+
+  <!-- ===================== TOKENS ===================== -->
+  <section id="tokens">
+    <h2>Design tokens</h2>
+
+    <h3>Colour</h3>
+    <div class="sg-swatches">
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-fg)"></div><code>--color-fg</code><span>#111827</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-fg-muted)"></div><code>--color-fg-muted</code><span>#4b5563</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-bg)"></div><code>--color-bg</code><span>#ffffff</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-bg-subtle)"></div><code>--color-bg-subtle</code><span>#f3f4f6</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-border)"></div><code>--color-border</code><span>#d1d5db</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-border-strong)"></div><code>--color-border-strong</code><span>#6b7280</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-primary)"></div><code>--color-primary</code><span>#1d4ed8</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-primary-hover)"></div><code>--color-primary-hover</code><span>#1e40af</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-on-primary)"></div><code>--color-on-primary</code><span>#ffffff</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-danger)"></div><code>--color-danger</code><span>#b91c1c</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-danger-hover)"></div><code>--color-danger-hover</code><span>#991b1b</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-danger-bg)"></div><code>--color-danger-bg</code><span>#fef2f2</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-success)"></div><code>--color-success</code><span>#166534</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-success-bg)"></div><code>--color-success-bg</code><span>#f0fdf4</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-warning)"></div><code>--color-warning</code><span>#92400e</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-warning-bg)"></div><code>--color-warning-bg</code><span>#fffbeb</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-info)"></div><code>--color-info</code><span>#1e3a8a</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-info-bg)"></div><code>--color-info-bg</code><span>#eff6ff</span></div>
+      <div class="sg-swatch"><div class="sg-chip" style="background:var(--color-scrim)"></div><code>--color-scrim</code><span>#111827</span></div>
+    </div>
+
+    <h3>Spacing</h3>
+    <table class="sg-table">
+      <tr><td><code>--space-1</code> 4px</td><td><span class="sg-bar" style="width:var(--space-1)"></span></td></tr>
+      <tr><td><code>--space-2</code> 8px</td><td><span class="sg-bar" style="width:var(--space-2)"></span></td></tr>
+      <tr><td><code>--space-3</code> 16px</td><td><span class="sg-bar" style="width:var(--space-3)"></span></td></tr>
+      <tr><td><code>--space-4</code> 24px</td><td><span class="sg-bar" style="width:var(--space-4)"></span></td></tr>
+      <tr><td><code>--space-5</code> 32px</td><td><span class="sg-bar" style="width:var(--space-5)"></span></td></tr>
+      <tr><td><code>--space-6</code> 48px</td><td><span class="sg-bar" style="width:var(--space-6)"></span></td></tr>
+    </table>
+
+    <h3>Radius</h3>
+    <div class="cluster cluster-lg">
+      <div class="stack stack-sm"><span class="sg-box" style="width:var(--size-avatar);height:var(--size-avatar);border-radius:var(--radius-sm)"></span><code>--radius-sm</code></div>
+      <div class="stack stack-sm"><span class="sg-box" style="width:var(--size-avatar);height:var(--size-avatar);border-radius:var(--radius-md)"></span><code>--radius-md</code></div>
+      <div class="stack stack-sm"><span class="sg-box" style="width:var(--size-avatar);height:var(--size-avatar);border-radius:var(--radius-lg)"></span><code>--radius-lg</code></div>
+      <div class="stack stack-sm"><span class="sg-box" style="width:var(--size-avatar);height:var(--size-avatar);border-radius:var(--radius-full)"></span><code>--radius-full</code></div>
+    </div>
+
+    <h3>Typography</h3>
+    <table class="sg-table">
+      <tr><td><code>--font-size-sm</code> 0.875rem</td><td style="font-size:var(--font-size-sm)">The quick brown fox</td></tr>
+      <tr><td><code>--font-size-md</code> 1rem</td><td style="font-size:var(--font-size-md)">The quick brown fox</td></tr>
+      <tr><td><code>--font-size-lg</code> 1.25rem</td><td style="font-size:var(--font-size-lg)">The quick brown fox</td></tr>
+      <tr><td><code>--font-size-xl</code> 1.75rem</td><td style="font-size:var(--font-size-xl)">The quick brown fox</td></tr>
+      <tr><td><code>--font-family-base</code></td><td style="font-family:var(--font-family-base)">system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif</td></tr>
+      <tr><td><code>--font-family-mono</code></td><td style="font-family:var(--font-family-mono)">ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</td></tr>
+      <tr><td><code>--font-weight-regular</code> 400</td><td style="font-weight:var(--font-weight-regular)">Regular weight</td></tr>
+      <tr><td><code>--font-weight-medium</code> 500</td><td style="font-weight:var(--font-weight-medium)">Medium weight</td></tr>
+      <tr><td><code>--font-weight-bold</code> 700</td><td style="font-weight:var(--font-weight-bold)">Bold weight</td></tr>
+      <tr><td><code>--line-height-base</code> 1.5</td><td style="line-height:var(--line-height-base)">First line of text<br>Second line of text</td></tr>
+      <tr><td><code>--line-height-tight</code> 1.25</td><td style="line-height:var(--line-height-tight)">First line of text<br>Second line of text</td></tr>
+    </table>
+
+    <h3>Sizes</h3>
+    <table class="sg-table">
+      <tr><td><code>--size-control-sm</code> 32px</td><td><span class="sg-bar" style="width:var(--size-control-sm)"></span></td></tr>
+      <tr><td><code>--size-control</code> 44px</td><td><span class="sg-bar" style="width:var(--size-control)"></span></td></tr>
+      <tr><td><code>--size-control-lg</code> 48px</td><td><span class="sg-bar" style="width:var(--size-control-lg)"></span></td></tr>
+      <tr><td><code>--size-avatar-sm</code> 28px</td><td><span class="sg-bar" style="width:var(--size-avatar-sm)"></span></td></tr>
+      <tr><td><code>--size-avatar</code> 40px</td><td><span class="sg-bar" style="width:var(--size-avatar)"></span></td></tr>
+      <tr><td><code>--size-avatar-lg</code> 64px</td><td><span class="sg-bar" style="width:var(--size-avatar-lg)"></span></td></tr>
+      <tr><td><code>--size-check</code> 18px</td><td><span class="sg-bar" style="width:var(--size-check)"></span></td></tr>
+      <tr><td><code>--size-switch-width</code> 44px</td><td><span class="sg-bar" style="width:var(--size-switch-width)"></span></td></tr>
+      <tr><td><code>--size-switch-height</code> 24px</td><td><span class="sg-bar" style="width:var(--size-switch-height)"></span></td></tr>
+      <tr><td><code>--size-switch-knob</code> 18px</td><td><span class="sg-bar" style="width:var(--size-switch-knob)"></span></td></tr>
+      <tr><td><code>--size-spinner</code> 24px</td><td><span class="sg-bar" style="width:var(--size-spinner)"></span></td></tr>
+      <tr><td><code>--size-skeleton-line</code> 14px</td><td><span class="sg-bar" style="width:var(--size-skeleton-line)"></span></td></tr>
+      <tr><td><code>--size-textarea-min</code> 96px</td><td><span class="sg-bar" style="width:var(--size-textarea-min)"></span></td></tr>
+      <tr><td><code>--size-menu-min</code> 192px</td><td><span class="sg-bar" style="width:var(--size-menu-min)"></span></td></tr>
+      <tr><td><code>--size-tooltip-max</code> 240px</td><td><span class="sg-bar" style="width:var(--size-tooltip-max)"></span></td></tr>
+      <tr><td><code>--size-toast</code> 320px</td><td><span class="sg-bar" style="width:var(--size-toast)"></span></td></tr>
+      <tr><td><code>--size-drawer</code> 360px</td><td><span class="sg-bar" style="width:var(--size-drawer)"></span></td></tr>
+      <tr><td><code>--size-modal</code> 480px</td><td><span class="sg-bar" style="width:var(--size-modal)"></span></td></tr>
+      <tr><td><code>--size-grid-min</code> 240px</td><td><span class="sg-bar" style="width:var(--size-grid-min)"></span></td></tr>
+      <tr><td><code>--size-container</code> 720px</td><td><span class="sg-bar" style="width:var(--size-container)"></span></td></tr>
+      <tr><td><code>--size-frame</code> 360px</td><td><span class="sg-bar" style="width:var(--size-frame)"></span></td></tr>
+    </table>
+
+    <h3>Borders, opacity, motion, layers</h3>
+    <table class="sg-table">
+      <tr><td><code>--border-width</code> 1px</td><td><span class="sg-box" style="height:var(--size-control-sm);border-width:var(--border-width)"></span></td></tr>
+      <tr><td><code>--border-width-strong</code> 2px</td><td><span class="sg-box" style="height:var(--size-control-sm);border-width:var(--border-width-strong)"></span></td></tr>
+      <tr><td><code>--opacity-disabled</code> 0.5</td><td><span class="sg-bar" style="width:var(--size-menu-min);opacity:var(--opacity-disabled)"></span></td></tr>
+      <tr><td><code>--opacity-scrim</code> 0.5</td><td><span class="sg-bar" style="width:var(--size-menu-min);background:var(--color-scrim);opacity:var(--opacity-scrim)"></span></td></tr>
+      <tr><td><code>--opacity-skeleton</code> 0.4</td><td><span class="sg-bar" style="width:var(--size-menu-min);opacity:var(--opacity-skeleton)"></span></td></tr>
+      <tr><td><code>--motion-spin</code> 0.8 (seconds per turn)</td><td><span class="spinner"></span></td></tr>
+      <tr><td><code>--motion-pulse</code> 1.5 (seconds per pulse)</td><td><span class="skeleton" style="width:var(--size-menu-min)"></span></td></tr>
+      <tr><td><code>--z-dropdown</code> 10</td><td>Menus and tooltips</td></tr>
+      <tr><td><code>--z-backdrop</code> 20</td><td>Backdrop behind modals</td></tr>
+      <tr><td><code>--z-modal</code> 30</td><td>Modals and drawers</td></tr>
+      <tr><td><code>--z-toast</code> 40</td><td>Toasts, above everything</td></tr>
+    </table>
+
+    <h3>Component tokens</h3>
+    <table class="sg-table">
+      <tr><td><code>--button-primary-background</code> / <code>-foreground</code></td><td><span class="btn" style="background:var(--button-primary-background);color:var(--button-primary-foreground)">Primary</span></td></tr>
+      <tr><td><code>--button-primary-hover-background</code></td><td><span class="btn" style="background:var(--button-primary-hover-background);color:var(--button-primary-foreground)">Primary hover</span></td></tr>
+      <tr><td><code>--button-secondary-background</code> / <code>-foreground</code> / <code>-border</code></td><td><span class="btn" style="background:var(--button-secondary-background);color:var(--button-secondary-foreground);border-color:var(--button-secondary-border)">Secondary</span></td></tr>
+      <tr><td><code>--button-secondary-hover-background</code></td><td><span class="btn" style="background:var(--button-secondary-hover-background);color:var(--button-secondary-foreground);border-color:var(--button-secondary-border)">Secondary hover</span></td></tr>
+      <tr><td><code>--button-ghost-foreground</code> / <code>-hover-background</code></td><td><span class="btn" style="background:var(--button-ghost-hover-background);color:var(--button-ghost-foreground)">Ghost hover</span></td></tr>
+      <tr><td><code>--button-danger-background</code> / <code>-foreground</code></td><td><span class="btn" style="background:var(--button-danger-background);color:var(--button-danger-foreground)">Danger</span></td></tr>
+      <tr><td><code>--button-danger-hover-background</code></td><td><span class="btn" style="background:var(--button-danger-hover-background);color:var(--button-danger-foreground)">Danger hover</span></td></tr>
+      <tr><td><code>--button-default-radius</code> / <code>-padding-x</code> / <code>-gap</code></td><td><span class="btn btn-secondary" style="border-radius:var(--button-default-radius);padding-inline:var(--button-default-padding-x);gap:var(--button-default-gap)">Icon <b>+</b> label</span></td></tr>
+      <tr><td><code>--card-default-background</code> / <code>-foreground</code> / <code>-border</code> / <code>-radius</code> / <code>-padding</code></td><td><div style="background:var(--card-default-background);color:var(--card-default-foreground);border:var(--border-width) solid var(--card-default-border);border-radius:var(--card-default-radius);padding:var(--card-default-padding)">Card surface</div></td></tr>
+      <tr><td><code>--input-default-background</code> / <code>-foreground</code> / <code>-border</code> / <code>-radius</code></td><td><div style="background:var(--input-default-background);color:var(--input-default-foreground);border:var(--border-width) solid var(--input-default-border);border-radius:var(--input-default-radius);padding:var(--space-1) var(--space-2)">Input surface</div></td></tr>
+      <tr><td><code>--input-invalid-border</code></td><td><div style="border:var(--border-width) solid var(--input-invalid-border);border-radius:var(--input-default-radius);padding:var(--space-1) var(--space-2)">Invalid input</div></td></tr>
+    </table>
+  </section>
+
+  <!-- ===================== COMPONENTS ===================== -->
+  <section id="components">
+    <h2>Components (<code>prototype-utils.css</code>)</h2>
+
+    <h3>Layout helpers: .container .stack .cluster .grid, text utilities</h3>
+    <div class="sg-demo stack">
+      <div class="stack stack-sm"><span class="sg-box">.stack-sm</span><span class="sg-box">.stack-sm</span></div>
+      <div class="stack"><span class="sg-box">.stack</span><span class="sg-box">.stack</span></div>
+      <div class="stack stack-lg"><span class="sg-box">.stack-lg</span><span class="sg-box">.stack-lg</span></div>
+      <div class="cluster"><span class="sg-box">.cluster</span><span class="sg-box">.cluster</span><span class="sg-box">.cluster</span></div>
+      <div class="cluster cluster-lg"><span class="sg-box">.cluster-lg</span><span class="sg-box">.cluster-lg</span></div>
+      <div class="cluster cluster-between"><span class="sg-box">.cluster-between</span><span class="sg-box">start / end</span></div>
+      <div class="grid"><span class="sg-box">.grid</span><span class="sg-box">.grid</span><span class="sg-box">.grid</span></div>
+      <div class="container sg-box">.container (centred, max width <code>--size-container</code>)</div>
+      <p class="text-muted">.text-muted</p>
+      <p class="text-sm">.text-sm</p>
+      <p class="text-lg">.text-lg</p>
+      <p class="text-bold">.text-bold</p>
+      <p class="text-danger">.text-danger</p>
+      <p>.visually-hidden → <span class="visually-hidden">hidden text for screen readers</span> (nothing is shown)</p>
+    </div>
+
+    <h3>Buttons</h3>
+    <div class="sg-demo stack">
+      <div class="cluster">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-danger">Danger</button>
+      </div>
+      <div class="cluster">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-secondary btn-icon" aria-label="Add">+</button>
+        <button class="btn btn-secondary btn-icon btn-sm" aria-label="Add">+</button>
+        <button class="btn btn-secondary btn-icon btn-lg" aria-label="Add">+</button>
+      </div>
+      <div class="cluster">
+        <button class="btn btn-primary" disabled>Disabled</button>
+        <button class="btn btn-secondary" disabled>Disabled</button>
+        <button class="btn btn-ghost" disabled>Disabled</button>
+        <button class="btn btn-danger" disabled>Disabled</button>
+        <span class="text-sm text-muted">Tab to a button to see its focus ring (<code>:focus-visible</code>).</span>
+      </div>
+    </div>
+
+    <h3>Form controls</h3>
+    <div class="sg-demo stack">
+      <div class="field"><label for="f1">Username</label><input class="input" id="f1" placeholder="susan"><span class="field-hint">.field-hint — shown to other members.</span></div>
+      <div class="field"><label for="f2">Email</label><input class="input is-invalid" id="f2" value="not-an-email" aria-invalid="true"><span class="field-error">.field-error — Enter a valid email address.</span></div>
+      <div class="field"><label for="f3">Disabled</label><input class="input" id="f3" value="Read only" disabled></div>
+      <div class="field"><label for="f4">Say something</label><textarea class="textarea" id="f4" placeholder="What's on your mind?"></textarea></div>
+      <div class="field"><label for="f5">Textarea, invalid</label><textarea class="textarea is-invalid" id="f5"></textarea><span class="field-error">Write something first.</span></div>
+      <div class="field"><label for="f6">Language</label><select class="select" id="f6"><option>English</option><option>Español</option></select></div>
+      <div class="field"><label for="f7">Select, invalid</label><select class="select is-invalid" id="f7"><option>Choose…</option></select></div>
+      <div class="field"><label for="f8">Select, disabled</label><select class="select" id="f8" disabled><option>English</option></select></div>
+      <div class="cluster cluster-lg">
+        <label class="choice"><input class="checkbox" type="checkbox"> Checkbox</label>
+        <label class="choice"><input class="checkbox" type="checkbox" checked> Checked</label>
+        <label class="choice"><input class="checkbox is-invalid" type="checkbox"> Invalid</label>
+        <label class="choice"><input class="checkbox" type="checkbox" disabled> Disabled</label>
+      </div>
+      <div class="cluster cluster-lg">
+        <label class="choice"><input class="radio" type="radio" name="r"> Radio</label>
+        <label class="choice"><input class="radio" type="radio" name="r" checked> Selected</label>
+        <label class="choice"><input class="radio is-invalid" type="radio" name="r2"> Invalid</label>
+        <label class="choice"><input class="radio" type="radio" name="r3" disabled> Disabled</label>
+      </div>
+      <div class="cluster cluster-lg">
+        <label class="choice"><input class="switch" type="checkbox" role="switch"> Off</label>
+        <label class="choice"><input class="switch" type="checkbox" role="switch" checked> On</label>
+        <label class="choice"><input class="switch is-invalid" type="checkbox" role="switch"> Invalid</label>
+        <label class="choice"><input class="switch" type="checkbox" role="switch" disabled> Disabled</label>
+      </div>
+    </div>
+
+    <h3>Dropdown (open, checked item) and menu</h3>
+    <div class="sg-demo grid">
+      <div class="sg-frame" style="min-height:var(--size-menu-min)">
+        <div class="dropdown">
+          <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="true" data-menu>Sort by ▾</button>
+          <div class="dropdown-menu is-open" role="menu">
+            <button class="dropdown-item" role="menuitemradio" aria-checked="true">Newest</button>
+            <button class="dropdown-item" role="menuitemradio" aria-checked="false">Oldest</button>
+            <button class="dropdown-item" role="menuitem" aria-disabled="true">Disabled</button>
+            <button class="dropdown-item is-danger" role="menuitem">Delete</button>
+          </div>
+        </div>
+      </div>
+      <div class="sg-frame" style="min-height:var(--size-menu-min)">
+        <div class="menu" role="menu">
+          <a class="dropdown-item" role="menuitem" href="#">Profile</a>
+          <a class="dropdown-item" role="menuitem" href="#">Edit profile</a>
+          <a class="dropdown-item" role="menuitem" href="#">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <h3>Tabs and accordion</h3>
+    <div class="sg-demo stack">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true">Selected</button>
+        <button class="tab" role="tab" aria-selected="false">Default</button>
+        <button class="tab" role="tab" aria-selected="false" disabled>Disabled</button>
+      </div>
+      <div class="accordion">
+        <details class="disclosure" open><summary>Open disclosure</summary><p>Details shown when expanded.</p></details>
+        <details class="disclosure"><summary>Closed disclosure</summary><p>Hidden until opened.</p></details>
+      </div>
+      <details class="disclosure"><summary>Standalone disclosure</summary><p>Works on its own too.</p></details>
+    </div>
+
+    <h3>Card, badge, chip, avatar, divider</h3>
+    <div class="sg-demo stack">
+      <div class="card stack stack-sm">
+        <div class="cluster"><span class="avatar avatar-sm">s</span><span class="card-title">susan</span><span class="text-sm text-muted">2 minutes ago</span></div>
+        <p>.card with .card-title — one post in the feed.</p>
+      </div>
+      <div class="cluster">
+        <span class="badge">Default</span><span class="badge badge-neutral">Neutral</span><span class="badge badge-success">Success</span>
+        <span class="badge badge-warning">Warning</span><span class="badge badge-danger">Danger</span>
+      </div>
+      <div class="cluster">
+        <button class="chip" aria-pressed="false">Unpressed</button>
+        <button class="chip" aria-pressed="true">Pressed</button>
+      </div>
+      <div class="cluster">
+        <span class="avatar avatar-sm">a</span><span class="avatar">jd</span><span class="avatar avatar-lg">mb</span>
+      </div>
+      <hr class="divider">
+      <p class="text-muted">Above: .divider</p>
+    </div>
+
+    <h3>Overlays (shown in place, inside framed boxes)</h3>
+    <div class="sg-demo stack">
+      <p class="text-sm text-muted">Modal + backdrop (<code>.is-open</code>)</p>
+      <div class="sg-frame">
+        <p>Page content behind the modal.</p>
+        <div class="backdrop is-open"></div>
+        <div class="modal is-open" role="dialog" aria-label="Delete post">
+          <h3 style="color:var(--color-fg);font-size:var(--font-size-lg)">Delete this post?</h3>
+          <p>This can't be undone.</p>
+          <div class="cluster"><button class="btn btn-danger">Delete</button><button class="btn btn-secondary">Cancel</button></div>
+        </div>
+      </div>
+      <p class="text-sm text-muted">Drawer (right side)</p>
+      <div class="sg-frame">
+        <p>Page content beside the drawer.</p>
+        <aside class="drawer is-open" aria-label="Filters">
+          <h3 style="color:var(--color-fg);font-size:var(--font-size-lg)">Drawer</h3>
+          <p>Secondary content slides in from the right.</p>
+          <button class="btn btn-secondary">Close</button>
+        </aside>
+      </div>
+      <p class="text-sm text-muted">Toast</p>
+      <div class="sg-frame" style="min-height:var(--size-menu-min)">
+        <div class="toast is-open" role="status">Your post is live.</div>
+      </div>
+      <p class="text-sm text-muted">Tooltip</p>
+      <div class="sg-frame sg-pad" style="min-height:var(--size-menu-min)">
+        <span class="tooltip-anchor"><button class="btn btn-secondary">Hover target</button><span class="tooltip is-open" role="tooltip">Short helper text</span></span>
+      </div>
+      <p class="text-sm text-muted">Closed overlays carry <code>hidden</code> or no <code>.is-open</code> and render nothing:</p>
+      <div class="sg-frame" style="min-height:var(--size-control-lg)">
+        <div class="modal" hidden>Hidden modal</div>
+        <div class="drawer" hidden>Hidden drawer</div>
+        <div class="toast" hidden>Hidden toast</div>
+        <span class="text-muted text-sm">(.modal, .drawer, .toast and .backdrop are all closed here)</span>
+        <div class="backdrop"></div>
+      </div>
+    </div>
+
+    <h3>Feedback</h3>
+    <div class="sg-demo stack">
+      <div class="alert alert-info" role="alert">.alert-info — Your changes are being saved.</div>
+      <div class="alert alert-success" role="alert">.alert-success — Exporting posts… 40%</div>
+      <div class="alert alert-warning" role="alert">.alert-warning — This video is large and may take a while.</div>
+      <div class="alert alert-danger" role="alert">.alert-danger — The upload failed.</div>
+      <div class="alert" role="alert">.alert — default (info)</div>
+      <div class="empty-state"><h3>Nothing here yet</h3><p>Follow someone to fill your feed.</p><a class="btn btn-primary" href="#">Explore</a></div>
+      <div class="stack stack-sm"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton" style="width:60%"></span></div>
+      <div class="cluster"><span class="spinner" role="status" aria-label="Loading"></span><span class="text-muted">.spinner</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== BRAND ASSETS ===================== -->
+  <section id="brand">
+    <h2>Brand assets</h2>
+    <p>The repository ships design tokens only (<code>app/static/design-system/tokens.css</code>); it has no logo or icon files. The wordmark is the text "Microblog" set in <code>--font-family-base</code>, <code>--font-weight-bold</code>.</p>
+    <p class="text-lg text-bold" style="font-family:var(--font-family-base)">Microblog</p>
+  </section>
+
+  <!-- ===================== GUIDELINES ===================== -->
+  <section id="guidelines" class="sg-guidelines">
+    <h2>UI guidelines</h2>
+
+    <h3>Navigation</h3>
+    <ul>
+      <li><strong>One top navigation, in this order:</strong> Home, Explore, a search field, then New post, Messages, Profile, Logout — because that is the order the live app's top bar already uses, and members know it.</li>
+      <li><strong>Section keys:</strong> <code>home</code>, <code>explore</code>, <code>new-post</code>, <code>messages</code>, <code>profile</code>, <code>logout</code> (<code>data-nav-key</code>) — so a screen can mark its section as the current page with <code>aria-current="page"</code>.</li>
+      <li><strong>Profile is the account destination.</strong> There is no separate account, saved or cart area — the product has none, so don't add one.</li>
+      <li><strong>Signed-out visitors see Login in place of the member items</strong> (New post, Messages, Profile, Logout) — those need a member, and the rest of the bar stays the same.</li>
+      <li><strong>Messages carries an unread count as a <code>.badge-danger</code></strong>, hidden at zero — the live app shows the count in the nav so members notice new messages without opening the inbox.</li>
+      <li><strong>On small screens the navigation collapses behind a menu button</strong>, not a second bar — the top bar is the only navigation, so it must fit a phone.</li>
+      <li><strong>Header, navigation and footer belong to the shell</strong> — screens only fill the content area and never draw their own top bar.</li>
+    </ul>
+
+    <h3>Layout and density</h3>
+    <ul>
+      <li><strong>One centred column of at most <code>--size-container</code></strong> (<code>.container</code>) — the product is a reading feed, and a single column keeps posts easy to scan.</li>
+      <li><strong>Stack screen sections with <code>.stack</code>; put actions side by side with <code>.cluster</code></strong> — both space on the <code>--space-*</code> tokens, so rhythm is the same everywhere.</li>
+      <li><strong>Each post, comment and message summary is a <code>.card</code></strong> — it is the one repeating unit of the feed, so it should look the same wherever it appears.</li>
+      <li><strong>Use <code>.grid</code> only for collections of equal items</strong> (for example people in search results); the feed itself stays a single column — posts have different lengths and read in order.</li>
+      <li><strong>Keep density comfortable:</strong> controls keep the default <code>--size-control</code> height, and <code>.btn-sm</code> is for actions repeated inside a post (reply, delete) — the app is used on phones, where small targets cause mis-taps.</li>
+    </ul>
+
+    <h3>Components for each job</h3>
+    <ul>
+      <li><strong>Page-level action:</strong> one <code>.btn-primary</code> per screen (Post, Send, Sign in); everything else is <code>.btn-secondary</code> or <code>.btn-ghost</code> — a single obvious next step suits a posting-focused app.</li>
+      <li><strong>Destructive action</strong> (delete a post or comment) uses <code>.btn-danger</code> and a <code>.modal</code> confirmation — deletes can't be undone.</li>
+      <li><strong>Forms:</strong> wrap every control in <code>.field</code> with a visible label; show the problem in <code>.field-error</code> and mark the control <code>.is-invalid</code> — the app's forms (login, register, edit profile, new post) are short and label-led.</li>
+      <li><strong>Writing a post or comment uses <code>.textarea</code></strong>, with <code>.field-hint</code> for any limit (such as the video size) — posts are the core action and limits must be seen before they are hit.</li>
+      <li><strong>Confirmations of a finished action ("Your post is live") use <code>.toast</code></strong> that dismisses itself — the live app already shows a short toast after posting and it must not block the next step.</li>
+      <li><strong>Messages the member must read</strong> (validation summary, failed upload, background task progress) use <code>.alert</code> — they stay on screen until the member acts; use <code>.alert-success</code> for task progress and <code>.alert-info</code> for plain notices, as the live app does.</li>
+      <li><strong>Switching between views of the same list</strong> uses <code>.tabs</code>; a choice among a few options uses <code>.dropdown</code> — they change the view without leaving the page.</li>
+      <li><strong>People are shown with <code>.avatar</code> and their username</strong>, in <code>.avatar-sm</code> inside post and comment headers — it ties each post to its author at a glance.</li>
+      <li><strong>Empty lists use <code>.empty-state</code></strong> with one <code>.btn-primary</code> pointing at the next step (for example Explore on an empty home feed) — a new member starts with nothing followed.</li>
+      <li><strong>Loading uses <code>.skeleton</code> for lists and <code>.spinner</code> for a single action</strong> (such as translating a post) — the layout stays still while content arrives.</li>
+    </ul>
+
+    <h3>Theme</h3>
+    <ul>
+      <li><strong>Light theme only,</strong> using <code>--color-bg</code> for pages and <code>--color-bg-subtle</code> for secondary areas — the tokens define no dark variant, so don't invent one.</li>
+      <li><strong><code>--color-primary</code> is reserved for links and the one main action;</strong> status colours (<code>--color-success</code>, <code>--color-warning</code>, <code>--color-danger</code>, <code>--color-info</code>) are only for status — keeps meaning consistent.</li>
+      <li><strong>Use the system font stack (<code>--font-family-base</code>);</strong> <code>--font-family-mono</code> only for code or technical identifiers — the product ships no web fonts.</li>
+    </ul>
+
+    <h3>Voice and tone</h3>
+    <ul>
+      <li><strong>Plain, friendly and short, in sentence case:</strong> "New post", "Your post is live" — it is a casual social product.</li>
+      <li><strong>Name the action with a verb on buttons</strong> (Post, Send, Follow, Sign in) rather than "Submit" or "OK" — the label should say what happens.</li>
+      <li><strong>Errors say what to do next,</strong> never just what went wrong: "Choose a video under the size limit" — members fix problems faster.</li>
+      <li><strong>Every visible string is a translatable string</strong> (wrapped in <code>_()</code> in templates) — the app is localised, so copy must not be assembled from fragments.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

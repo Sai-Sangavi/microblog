@@ -2,7 +2,7 @@ version: 2
 components:
   comp_microblog_chore_002_microblog:
     name: Microblog Chore 002 Microblog
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: api_service
     directory: .
     integrations:
@@ -55,44 +55,43 @@ components:
     zone: application
     rule: One Flask service serves both the web pages and the JSON API; it reaches
       data, queue, search and mail only through its configured URLs.
-    adr: ADR-0012
+    adr: ADR-0001
     stack:
       choices:
         language: Python
-        framework: Flask 3 with SQLAlchemy, Flask-Login, gunicorn
+        framework: Flask 3.0 (Flask-SQLAlchemy, Flask-Login, Flask-Migrate, gunicorn)
         libraries: Flask-SQLAlchemy, Flask-Migrate, Flask-Login, gunicorn
         package_manager: pip (requirements.txt)
-        testing_tool_unit: unittest (tests.py)
-        database: PostgreSQL via DATABASE_URL
+        testing_tool_unit: unittest (tests.py, test_*.py)
+        database: PostgreSQL via SQLAlchemy/Alembic
+      notes: Read from the repository's requirements and tests; no end-to-end tool
+        is present.
   comp_web_ui:
     name: Web UI
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-389eab39046840a08f026dc821bf2e85
     kind: web_ui
     directory: app
-    zone: client
-    rule: UI work follows the design guidelines in app/design, and the web UI package
-      is built and tested from app/ with its own manifest.
-    adr: ADR-0014
+    zone: application
+    rule: The Jinja templates and static CSS under app/ are the web interface; the
+      Flask service renders them.
     stack:
       choices:
         language: Python
         framework: Flask
-        package_manager: uv
-        testing_tool_unit: pytest
   comp_relational_database:
     name: Relational Database
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: infrastructure
     zone: data
     rule: Only the Flask service and the Task Worker read or write the PostgreSQL
       database, and schema changes go through Alembic migrations.
-    adr: ADR-0013
+    adr: ADR-0002
     stack:
       choices:
         managed_service: PostgreSQL
   comp_job_queue:
     name: Job Queue
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: infrastructure
     zone: data
     rule: Background work is enqueued on the 'microblog-tasks' RQ queue in Redis,
@@ -103,7 +102,7 @@ components:
         managed_service: Redis
   comp_task_worker:
     name: Task Worker
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: worker
     directory: apps/task-worker
     integrations:
@@ -135,9 +134,10 @@ components:
         framework: RQ 1.15
         package_manager: pip (requirements.txt)
         testing_tool_unit: unittest (tests.py)
+      notes: Shares the Flask application's code and dependencies.
   comp_search_index:
     name: Search Index
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: infrastructure
     zone: data
     rule: 'Search is optional: the Flask service must work, without search results,
@@ -148,7 +148,7 @@ components:
         managed_service: Elasticsearch
   comp_microsoft_translator:
     name: Microsoft Translator
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: managed_service
     zone: external
     rule: Post translation calls the hosted Microsoft Translator API with the key
@@ -156,14 +156,14 @@ components:
     adr: ADR-0006
     stack:
       choices:
-        managed_service: Microsoft Translator Text API
+        managed_service: Microsoft Translator API
   comp_smtp_mail_server:
     name: SMTP Mail Server
-    repo_ref: conn-github-843d489215b94c8ba318901a11ee7b7b
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: managed_service
     zone: external
     rule: All email is sent through the SMTP server configured in MAIL_* settings.
     adr: ADR-0007
     stack:
       choices:
-        managed_service: SMTP server (provider not chosen)
+        managed_service: SMTP server (provider chosen through MAIL_* settings)

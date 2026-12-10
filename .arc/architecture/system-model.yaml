@@ -6,15 +6,15 @@ based_on:
 provenance:
   source: architecture-bootstrap
   work_item_id: MICROBLOG-CHORE-002
-  run_id: run_b61f132f5bd2
-  ref: run:run_b61f132f5bd2
+  run_id: run_31219e92992a
+  ref: run:run_31219e92992a
 nodes:
 - id: component:job-queue
   name: Job Queue
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
   tech:
@@ -33,7 +33,7 @@ nodes:
   kind: api_service
   layer: apis
   zone: application
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: .
   owner: ''
   tech:
@@ -43,15 +43,14 @@ nodes:
     package_manager: pip
     testing_tool_unit: unittest
   responsibility: 'The Flask application at the repository root: serves the microblog''s HTML pages and
-    its JSON API (/api, token auth), handles own-account sign-in, posts, comments, follows, messages,
-    video uploads (stored on local disk, app/main/videos.py) and per-user projects with environments and
-    variables (app/projects), and enqueues background jobs. Packaged with the root Dockerfile and run
-    by gunicorn.'
+    its JSON API (/api, token auth), handles own-account sign-in, posts, comments, follows, messages and
+    video uploads (stored on local disk), and enqueues background jobs. Packaged with the root Dockerfile
+    and run by gunicorn.'
   serves: []
   rule: One Flask service serves both the web pages and the JSON API; it reaches data, queue, search and
     mail only through its configured URLs.
   adrs:
-  - ADR-0012
+  - ADR-0001
   status: existing
   external: false
 - id: component:microsoft-translator
@@ -59,7 +58,7 @@ nodes:
   kind: managed_service
   layer: services
   zone: external
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
   tech:
@@ -76,19 +75,18 @@ nodes:
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
   tech:
     managed_service: PostgreSQL
-  responsibility: Stores users, posts, comments, followers, messages, notifications, task records and
-    projects with their environments, variables and overrides; schema managed by Alembic migrations in
-    migrations/. Runs on PostgreSQL, chosen through DATABASE_URL.
+  responsibility: Stores users, posts, comments, followers, messages, notifications and task records;
+    schema managed by Alembic migrations in migrations/. Runs on PostgreSQL, chosen through DATABASE_URL.
   serves: []
   rule: Only the Flask service and the Task Worker read or write the PostgreSQL database, and schema changes
     go through Alembic migrations.
   adrs:
-  - ADR-0013
+  - ADR-0002
   status: existing
   external: false
 - id: component:search-index
@@ -96,7 +94,7 @@ nodes:
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
   tech:
@@ -115,7 +113,7 @@ nodes:
   kind: managed_service
   layer: services
   zone: external
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
   tech:
@@ -133,7 +131,7 @@ nodes:
   kind: worker
   layer: workers
   zone: application
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: apps/task-worker
   owner: ''
   tech:
@@ -148,27 +146,6 @@ nodes:
     database.
   adrs:
   - ADR-0004
-  status: existing
-  external: false
-- id: component:web-ui
-  name: Web UI
-  kind: web_ui
-  layer: clients
-  zone: client
-  repo: conn-github-843d489215b94c8ba318901a11ee7b7b
-  directory: app
-  owner: ''
-  tech:
-    framework: Flask
-    language: Python
-  responsibility: 'A small Flask-based web UI package in app/src/web_ui (own manifest app/pyproject.toml,
-    pytest tests): serves an index page and a /health check; the design system guidelines and prototype
-    pages live in app/design. The microblog''s own pages are still rendered by the Flask service''s templates.'
-  serves: []
-  rule: UI work follows the design guidelines in app/design, and the web UI package is built and tested
-    from app/ with its own manifest.
-  adrs:
-  - ADR-0014
   status: existing
   external: false
 - id: external:microsoft-translator-api
@@ -213,8 +190,8 @@ edges:
   label: job payload
   status: planned
   adrs:
+  - ADR-0001
   - ADR-0003
-  - ADR-0012
 - id: component:microblog-chore-002-microblog>component:microsoft-translator
   from: component:microblog-chore-002-microblog
   to: component:microsoft-translator
@@ -224,8 +201,8 @@ edges:
   label: HTTPS/JSON
   status: planned
   adrs:
+  - ADR-0001
   - ADR-0006
-  - ADR-0012
 - id: component:microblog-chore-002-microblog>component:relational-database
   from: component:microblog-chore-002-microblog
   to: component:relational-database
@@ -235,8 +212,8 @@ edges:
   label: SQL
   status: planned
   adrs:
-  - ADR-0012
-  - ADR-0013
+  - ADR-0001
+  - ADR-0002
 - id: component:microblog-chore-002-microblog>component:search-index
   from: component:microblog-chore-002-microblog
   to: component:search-index
@@ -246,8 +223,8 @@ edges:
   label: HTTPS/JSON
   status: planned
   adrs:
+  - ADR-0001
   - ADR-0005
-  - ADR-0012
 - id: component:microblog-chore-002-microblog>component:smtp-mail-server
   from: component:microblog-chore-002-microblog
   to: component:smtp-mail-server
@@ -257,8 +234,8 @@ edges:
   label: SMTP
   status: planned
   adrs:
+  - ADR-0001
   - ADR-0007
-  - ADR-0012
 - id: component:microblog-chore-002-microblog>external:microsoft-translator-api
   from: component:microblog-chore-002-microblog
   to: external:microsoft-translator-api
@@ -268,7 +245,7 @@ edges:
   label: ''
   status: existing
   adrs:
-  - ADR-0012
+  - ADR-0001
 - id: component:microblog-chore-002-microblog>external:smtp-mail-server
   from: component:microblog-chore-002-microblog
   to: external:smtp-mail-server
@@ -278,7 +255,7 @@ edges:
   label: ''
   status: existing
   adrs:
-  - ADR-0012
+  - ADR-0001
 - id: component:task-worker>component:job-queue
   from: component:task-worker
   to: component:job-queue
@@ -299,8 +276,8 @@ edges:
   label: SQL
   status: planned
   adrs:
+  - ADR-0002
   - ADR-0004
-  - ADR-0013
 - id: component:task-worker>component:smtp-mail-server
   from: component:task-worker
   to: component:smtp-mail-server
@@ -328,5 +305,5 @@ history:
     ref: run:run_70bdb2619839
   source: architecture-bootstrap
   work_item_id: MICROBLOG-CHORE-002
-  run_id: run_b61f132f5bd2
-  ref: run:run_b61f132f5bd2
+  run_id: run_31219e92992a
+  ref: run:run_31219e92992a

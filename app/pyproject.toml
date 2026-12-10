@@ -1,0 +1,14 @@
+[project]
+name = "comp-web-ui"
+version = "0.1.0"
+description = "Web UI component"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.0,<4",
+    "pytest>=8,<9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p pytest_plain_root"
+pythonpath = ["src"]

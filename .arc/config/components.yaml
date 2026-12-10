@@ -68,7 +68,7 @@ components:
         is present.
   comp_web_ui:
     name: Web UI
-    repo_ref: conn-github-389eab39046840a08f026dc821bf2e85
+    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
     kind: web_ui
     directory: app
     zone: application

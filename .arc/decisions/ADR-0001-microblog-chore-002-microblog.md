@@ -2,8 +2,8 @@
 id: ADR-0001
 category: component
 title: Microblog Chore 002 Microblog
-status: accepted
-superseded_by: null
+status: superseded
+superseded_by: ADR-0012
 component_id: comp_microblog_chore_002_microblog
 responsibility: 'The Flask application at the repository root: serves the microblog''s
   HTML pages and its JSON API (/api, token auth), handles own-account sign-in, posts,

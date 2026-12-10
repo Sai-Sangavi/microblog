@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microblog — app shell</title>
+  <link rel="stylesheet" href="../app/static/design-system/tokens.css">
+  <link rel="stylesheet" href="prototype-utils.css">
+  <style>
+    .shell { display: flex; flex-direction: column; min-height: 100vh; }
+    .shell-header { border-bottom: var(--border-width) solid var(--color-border); background: var(--color-bg-subtle); }
+    .shell-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); }
+    .shell-toggle { min-height: 2.75rem; min-width: 2.75rem; }
+    .shell-brand { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; font-weight: var(--font-weight-bold); font-size: var(--font-size-lg); color: var(--color-fg); text-decoration: none; }
+    .shell-nav { display: none; flex-direction: column; width: 100%; gap: var(--space-2); }
+    .shell-nav.is-open { display: flex; }
+    .shell-links { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; gap: var(--space-1); }
+    .shell-link {
+      display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; min-width: 2.75rem;
+      padding: 0 var(--space-2); border-radius: var(--radius-md);
+      color: var(--color-fg); text-decoration: none; font-weight: var(--font-weight-medium);
+    }
+    .shell-link:hover { background: var(--color-bg); color: var(--color-fg); }
+    .shell-link:focus-visible { outline: var(--border-width-strong) solid var(--color-primary); outline-offset: var(--border-width-strong); }
+    .shell-link[aria-current="page"] { color: var(--color-primary); background: var(--color-bg); }
+    .shell-search { display: flex; }
+    .shell-search .input { min-height: 2.75rem; padding-block: var(--space-1); }
+    .shell-main { flex: 1; padding-block: var(--space-4); min-width: 0; }
+    .shell-footer { border-top: var(--border-width) solid var(--color-border); padding-block: var(--space-3); color: var(--color-fg-muted); font-size: var(--font-size-sm); }
+    @media (min-width: 52em) {
+      .shell-toggle { display: none; }
+      .shell-nav { display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex: 1; width: auto; }
+      .shell-links { flex-direction: row; align-items: center; }
+      .shell-search .input { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" data-arc-shell>
+    <header class="shell-header" data-arc-shell-part="header">
+      <div class="container shell-bar">
+        <h1 class="visually-hidden">Microblog</h1>
+        <a class="shell-brand" href="#">Microblog</a>
+        <button class="btn btn-secondary shell-toggle" type="button" data-toggle="main-nav" aria-controls="main-nav" aria-expanded="false">Menu</button>
+        <nav class="shell-nav" id="main-nav" aria-label="Main" data-arc-shell-part="nav">
+          <ul class="shell-links">
+            <li><a class="shell-link" href="#" data-nav-key="home">Home</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="explore">Explore</a></li>
+            <li>
+              <form class="shell-search" role="search" action="#" method="get">
+                <label class="visually-hidden" for="shell-q">Search</label>
+                <input class="input" id="shell-q" type="search" name="q" placeholder="Search">
+              </form>
+            </li>
+          </ul>
+          <ul class="shell-links">
+            <li><a class="shell-link" href="#" data-nav-key="new-post">New post</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="messages">Messages <span class="badge badge-danger">3</span></a></li>
+            <li><a class="shell-link" href="#" data-nav-key="profile">Profile</a></li>
+            <li><a class="shell-link" href="#" data-nav-key="logout">Logout</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="container shell-main" data-arc-content></main>
+    <footer class="shell-footer" data-arc-shell-part="footer">
+      <div class="container">Microblog</div>
+    </footer>
+  </div>
+</body>
+</html>

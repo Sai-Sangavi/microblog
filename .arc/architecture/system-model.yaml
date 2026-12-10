@@ -1,23 +1,24 @@
 schema: 1
-revision: 1
+revision: 2
 based_on:
-  revision: null
-  ref: ''
+  revision: 1
+  ref: run:run_70bdb2619839
 provenance:
   source: architecture-bootstrap
   work_item_id: MICROBLOG-CHORE-002
-  run_id: run_70bdb2619839
-  ref: run:run_70bdb2619839
+  run_id: run_31219e92992a
+  ref: run:run_31219e92992a
 nodes:
 - id: component:job-queue
   name: Job Queue
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: Redis
   responsibility: Holds background jobs (e.g. post export) for the worker; runs on Redis through RQ queue
     'microblog-tasks'.
   serves: []
@@ -32,10 +33,15 @@ nodes:
   kind: api_service
   layer: apis
   zone: application
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: .
   owner: ''
-  tech: {}
+  tech:
+    framework: Flask
+    language: Python
+    libraries: Flask-SQLAlchemy, Flask-Migrate, Flask-Login, gunicorn
+    package_manager: pip
+    testing_tool_unit: unittest
   responsibility: 'The Flask application at the repository root: serves the microblog''s HTML pages and
     its JSON API (/api, token auth), handles own-account sign-in, posts, comments, follows, messages and
     video uploads (stored on local disk), and enqueues background jobs. Packaged with the root Dockerfile
@@ -52,10 +58,11 @@ nodes:
   kind: managed_service
   layer: services
   zone: external
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: Microsoft Translator API
   responsibility: Hosted translation API used to translate posts on demand.
   serves: []
   rule: Post translation calls the hosted Microsoft Translator API with the key from MS_TRANSLATOR_KEY.
@@ -68,10 +75,11 @@ nodes:
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: PostgreSQL
   responsibility: Stores users, posts, comments, followers, messages, notifications and task records;
     schema managed by Alembic migrations in migrations/. Runs on PostgreSQL, chosen through DATABASE_URL.
   serves: []
@@ -86,10 +94,11 @@ nodes:
   kind: infrastructure
   layer: services
   zone: data
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: Elasticsearch
   responsibility: Optional full-text index of posts, run on Elasticsearch; the app skips search when ELASTICSEARCH_URL
     is unset.
   serves: []
@@ -104,10 +113,11 @@ nodes:
   kind: managed_service
   layer: services
   zone: external
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: SMTP provider (not chosen)
   responsibility: Outbound email service for password resets, post exports and error alerts, configured
     through MAIL_* settings.
   serves: []
@@ -121,10 +131,14 @@ nodes:
   kind: worker
   layer: workers
   zone: application
-  repo: conn-github-389eab39046840a08f026dc821bf2e85
+  repo: conn-github-eac659c396fa486f849e8390221860ad
   directory: apps/task-worker
   owner: ''
-  tech: {}
+  tech:
+    framework: RQ
+    language: Python
+    package_manager: pip
+    testing_tool_unit: unittest
   responsibility: Runs queued background jobs from app/tasks.py (such as exporting a user's posts and
     emailing the result) with `rq worker microblog-tasks`.
   serves: []
@@ -157,7 +171,8 @@ nodes:
   repo: ''
   directory: ''
   owner: ''
-  tech: {}
+  tech:
+    managed_service: SMTP provider (not chosen)
   responsibility: Outbound email service for password resets, post exports and error alerts, configured
     through MAIL_* settings.
   serves: []
@@ -192,7 +207,7 @@ edges:
   from: component:microblog-chore-002-microblog
   to: component:relational-database
   kind: shared-storage
-  protocol: ''
+  protocol: postgresql
   direction: forward
   label: SQL
   status: planned
@@ -256,7 +271,7 @@ edges:
   from: component:task-worker
   to: component:relational-database
   kind: shared-storage
-  protocol: ''
+  protocol: postgresql
   direction: forward
   label: SQL
   status: planned
@@ -284,3 +299,11 @@ history:
   work_item_id: MICROBLOG-CHORE-002
   run_id: run_70bdb2619839
   ref: run:run_70bdb2619839
+- revision: 2
+  based_on:
+    revision: 1
+    ref: run:run_70bdb2619839
+  source: architecture-bootstrap
+  work_item_id: MICROBLOG-CHORE-002
+  run_id: run_31219e92992a
+  ref: run:run_31219e92992a

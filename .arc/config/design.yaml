@@ -1,9 +1,0 @@
-design_system:
-  dir: app/design
-  assets:
-    tokens:
-      path: app/static/design-system/tokens.css
-      owner: project
-    prototype_utils: prototype-utils.css
-    ui_guidelines: UI-GUIDELINES.md
-    app_shell: app-shell.html

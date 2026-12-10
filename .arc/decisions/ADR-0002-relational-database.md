@@ -2,8 +2,8 @@
 id: ADR-0002
 category: component
 title: Relational Database
-status: accepted
-superseded_by: null
+status: superseded
+superseded_by: ADR-0013
 component_id: comp_relational_database
 responsibility: Stores users, posts, comments, followers, messages, notifications
   and task records; schema managed by Alembic migrations in migrations/. Runs on PostgreSQL,

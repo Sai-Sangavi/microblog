@@ -9,3 +9,5 @@
 .file-row .file-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .thumb { display: flex; align-items: center; justify-content: center; flex: none; width: var(--size-avatar-lg); height: var(--size-avatar-lg); border-radius: var(--radius-md); background: var(--color-bg-subtle); border: var(--border-width) solid var(--color-border); color: var(--color-fg-muted); }
 .progress-bar { width: 100%; }
+.failed-card { border-color: var(--color-danger); background: var(--color-danger-bg); }
+.failed-card .thumb { color: var(--color-danger); border-color: var(--color-danger); background: var(--color-bg); }

@@ -1,37 +1,47 @@
 # Microblog UI guidelines
 
-## Navigation and information architecture
-- **Top bar only, no sidebar.** The product has five destinations, which fit one bar and keep the timeline the full-width focus.
-- **Main sections, in order:** Home (`home`), Explore (`explore`), Messages (`messages`), Profile (`profile`), then Log out (`logout`). Search sits at the end of the bar as a field, not a section, because it is a tool rather than a place.
-- **Signed-out visitors** see Home, Explore and Log in instead of Messages, Profile and Log out, because the other pages need an account.
-- **Messages carries an unread `.badge-danger` count** shown only when above zero, so the bar stays quiet by default.
-- **Below the tablet breakpoint** the links collapse behind a Menu button, because five links plus search do not fit a phone width.
-- **Settings-style pages (edit profile, send message) are reached from Profile**, not the bar, because they are secondary tasks.
+These rules apply to every screen of Microblog. Classes come from `prototype-utils.css`; values come from the project's `tokens.css`, referred to here by token name.
+
+## Navigation
+
+- **One top navigation, in this order:** Home, Explore, a search field, then New post, Messages, Profile, Logout — because that is the order the live app's top bar already uses, and members know it.
+- **Section keys:** `home`, `explore`, `new-post`, `messages`, `profile`, `logout` (`data-nav-key`) — so a screen can mark its section as the current page with `aria-current="page"`.
+- **Profile is the account destination.** There is no separate account, saved or cart area — the product has none, so don't add one.
+- **Signed-out visitors see Login in place of the member items** (New post, Messages, Profile, Logout) — those need a member, and the rest of the bar stays the same.
+- **Messages carries an unread count as a `.badge-danger`**, hidden at zero — the live app shows the count in the nav so members notice new messages without opening the inbox.
+- **On small screens the navigation collapses behind a menu button**, not a second bar — the top bar is the only navigation, so it must fit a phone.
+- **Header, navigation and footer belong to the shell** — screens only fill the content area and never draw their own top bar.
 
 ## Layout and density
-- **Spacious single column**, capped at `size-container`, because posts are short text and read best at a narrow measure.
-- **Page rhythm uses `.stack`** (`space-3` between posts, `stack-lg` between page sections) so spacing is never hand-set.
-- **Primary breakpoint is tablet width (48rem).** Below it, everything is one column and controls keep `size-control` height; microblogging is mostly done on phones.
-- **Pages show 25 posts, then Newer / Older posts as `.btn-secondary`**, matching the paginated feed and avoiding infinite scroll that hides the footer.
 
-## Component usage
-- **Post = `.card`** holding `.avatar`, author link, timestamp (`.text-muted .text-sm`) and body; stack posts with `.stack`. Each post is an independent unit, so a card, not a table row.
-- **Messages inbox and follower lists = plain list** of `.cluster` rows with `.divider`, because the entries are uniform and need no card chrome.
-- **No tables** anywhere in the product; there is no tabular data, and tables break on phones.
-- **One `.btn-primary` per view** (Post, Save, Send); alternatives use `.btn-secondary`, Follow/Unfollow uses `.btn-secondary` / `.btn-ghost`, so the main action is unmistakable.
-- **`.btn-danger` only for irreversible actions** (delete a post) and always behind a `.modal` confirm, to prevent accidental loss.
-- **Forms use `.field` with `.input` / `.textarea`**; the post composer is a `.textarea` with a character hint in `.field-hint`, errors go in `.field-error` with `.is-invalid`, so the problem is next to the control.
-- **Flashed server messages use `.alert`** at the top of content (info for confirmations, danger for failures), matching where users already look.
-- **Background jobs (post export) show as an `.alert-info` with `.spinner`** until done, then a `.toast`, since the user may have navigated away.
-- **Translate links and user hover previews use `.tooltip` / `.dropdown`**, never a new page, so reading flow is not interrupted.
-- **Loading feed = `.skeleton` lines inside `.card`s; nothing to show = `.empty-state`** with a single action ("Follow someone on Explore"), so blank screens always explain themselves.
-- **Filters or profile sub-views (Posts, Followers) use `.tabs`**; use `.accordion` only for help text, because content people need should not hide.
+- **One centred column of at most `--size-container`** (`.container`) — the product is a reading feed, and a single column keeps posts easy to scan.
+- **Stack screen sections with `.stack`; put actions side by side with `.cluster`** — both space on the `--space-*` tokens, so rhythm is the same everywhere.
+- **Each post, comment and message summary is a `.card`** — it is the one repeating unit of the feed, so it should look the same wherever it appears.
+- **Use `.grid` only for collections of equal items** (for example people in search results); the feed itself stays a single column — posts have different lengths and read in order.
+- **Keep density comfortable:** controls keep the default `--size-control` height, and `.btn-sm` is for actions repeated inside a post (reply, delete) — the app is used on phones, where small targets cause mis-taps.
+
+## Components for each job
+
+- **Page-level action:** one `.btn-primary` per screen (Post, Send, Sign in); everything else is `.btn-secondary` or `.btn-ghost` — a single obvious next step suits a posting-focused app.
+- **Destructive action** (delete a post or comment) uses `.btn-danger` and a `.modal` confirmation — deletes can't be undone.
+- **Forms:** wrap every control in `.field` with a visible label; show the problem in `.field-error` and mark the control `.is-invalid` — the app's forms (login, register, edit profile, new post) are short and label-led.
+- **Writing a post or comment uses `.textarea`**, with `.field-hint` for any limit (such as the video size) — posts are the core action and limits must be seen before they are hit.
+- **Confirmations of a finished action ("Your post is live") use `.toast`** that dismisses itself — the live app already shows a short toast after posting and it must not block the next step.
+- **Messages the member must read** (validation summary, failed upload, background task progress) use `.alert` — they stay on screen until the member acts; use `.alert-success` for task progress and `.alert-info` for plain notices, as the live app does.
+- **Switching between views of the same list** uses `.tabs`; a choice among a few options uses `.dropdown` — they change the view without leaving the page.
+- **People are shown with `.avatar` and their username**, in `.avatar-sm` inside post and comment headers — it ties each post to its author at a glance.
+- **Empty lists use `.empty-state`** with one `.btn-primary` pointing at the next step (for example Explore on an empty home feed) — a new member starts with nothing followed.
+- **Loading uses `.skeleton` for lists and `.spinner` for a single action** (such as translating a post) — the layout stays still while content arrives.
 
 ## Theme
-- **Light only.** The token set defines one palette; a second theme would double review cost for a text-first product. All colors come from tokens, so dark can be added later by re-mapping them.
+
+- **Light theme only,** using `--color-bg` for pages and `--color-bg-subtle` for secondary areas — the tokens define no dark variant, so don't invent one.
+- **`--color-primary` is reserved for links and the one main action;** status colours (`--color-success`, `--color-warning`, `--color-danger`, `--color-info`) are only for status — keeps meaning consistent.
+- **Use the system font stack (`--font-family-base`);** `--font-family-mono` only for code or technical identifiers — the product ships no web fonts.
 
 ## Voice and tone
-- **Friendly, brief, second person** ("Your post is live"), because the product is casual and posts are short.
-- **Sentence case, verbs on buttons** ("Post", "Follow", "Send message"), never "Submit" or "OK".
-- **Errors say what to do next**, not what broke ("Pick a different username"), and never blame the user.
-- **Keep labels short and free of concatenated fragments**, because every string is translated.
+
+- **Plain, friendly and short, in sentence case:** "New post", "Your post is live" — it is a casual social product.
+- **Name the action with a verb on buttons** (Post, Send, Follow, Sign in) rather than "Submit" or "OK" — the label should say what happens.
+- **Errors say what to do next,** never just what went wrong: "Choose a video under the size limit" — members fix problems faster.
+- **Every visible string is a translatable string** (wrapped in `_()` in templates) — the app is localised, so copy must not be assembled from fragments.

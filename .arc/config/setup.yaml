@@ -1,3 +1,4 @@
+setup_command: pip install -r requirements.txt
 commands:
   test: python3 -m unittest discover -s . -p 'test_*.py'
 package_install_commands:

@@ -15,6 +15,7 @@ stages:
   - format
   - lint
   - unused
+  - adr-consistency
   - canonical-helpers
   - complexity
   - module-purpose-doc
@@ -22,6 +23,7 @@ stages:
   - secrets
   - types-fast
   ci:
+  - adr-consistency
   - duplication
   - tests
   baseline:

@@ -2,22 +2,18 @@
 
 One line per decision — the rule, not the reasoning. Read the full ADR (`.arc/decisions/ADR-NNNN-*.md`) for context and rationale.
 
-| ADR | Category | Status | Title |
+## Accepted — binding rules
+
+| ADR | Category | Status | Rule |
 |---|---|---|---|
-| ADR-0001 | component | accepted | PROJ Python Chore 002 Define Architecture |
-| ADR-0002 | component | accepted | Task Worker |
-| ADR-0003 | component | accepted | Relational Database |
-| ADR-0004 | component | accepted | Job Queue |
-| ADR-0005 | component | accepted | Search Index |
-| ADR-0006 | nfr | accepted | NFR: Availability — 99.5% |
-| ADR-0007 | nfr | accepted | NFR: Scale — up to 1,000 concurrent users; 25 posts per page |
-| ADR-0008 | deployment_target | accepted | Deployment target: AWS, containers (ECS/Fargate) built from the existing Dockerfile; staging and… |
-| ADR-0009 | integration_surface | accepted | Integration: Microsoft Translator API (outbound) |
-| ADR-0010 | integration_surface | accepted | Integration: SMTP Server (outbound) |
-| ADR-0011 | cross_cutting | accepted | Cross-cutting: Authentication |
-| ADR-0012 | cross_cutting | accepted | Cross-cutting: Configuration and secrets |
-| ADR-0013 | cross_cutting | accepted | Cross-cutting: Logging and error reporting |
-| ADR-0014 | cross_cutting | accepted | Cross-cutting: Localization |
-| ADR-0015 | cross_cutting | accepted | Cross-cutting: Compliance and data residency |
-| ADR-0016 | cross_cutting | accepted | Cross-cutting: API shape |
-| ADR-0017 | cross_cutting | accepted | Cross-cutting: Work-item traceability |
+| ADR-0001 | component | accepted | One Flask service serves both the web pages and the JSON API; it reaches data, queue, search and mail only through its configured URLs. |
+| ADR-0002 | component | accepted | Only the Flask service and the Task Worker read or write the PostgreSQL database, and schema changes go through Alembic migrations. |
+| ADR-0003 | component | accepted | Background work is enqueued on the 'microblog-tasks' RQ queue in Redis, never run inside a web request. |
+| ADR-0004 | component | accepted | Queued jobs are executed only by the RQ worker process, which shares the application's code and database. |
+| ADR-0005 | component | accepted | Search is optional: the Flask service must work, without search results, when no search index is configured. |
+| ADR-0006 | component | accepted | Post translation calls the hosted Microsoft Translator API with the key from MS_TRANSLATOR_KEY. |
+| ADR-0007 | component | accepted | All email is sent through the SMTP server configured in MAIL_* settings. |
+| ADR-0008 | deployment_target | accepted | The system runs from the root Dockerfile image on the local system; no cloud hosting is targeted. |
+| ADR-0009 | integration_surface | accepted | The service calls Microsoft Translator outbound only, authenticated by an API key kept in the environment. |
+| ADR-0010 | integration_surface | accepted | The service sends email outbound through the configured SMTP server; credentials come from MAIL_* environment settings. |
+| ADR-0011 | cross_cutting | accepted | Users authenticate with accounts held in the application's own database; no external identity provider is used. |

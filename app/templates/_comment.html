@@ -1,8 +1,50 @@
-<li class="comment">
+<li class="comment" id="comment-{{ comment.id }}">
   <div class="comment-head">
     <span class="avatar-sm avatar" aria-hidden="true">{{ comment.author.username[:2]|upper }}</span>
     <strong>{{ comment.author.username }}</strong>
     <span class="text-muted text-sm">{{ moment(comment.timestamp).fromNow() }}</span>
   </div>
   <p>{{ comment.body }}</p>
+  <div class="c-actions cluster">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('main.post', id=post.id, reply_to=comment.id) }}#reply-{{ comment.id }}">{{ _('Reply') }}</a>
+    <span class="text-muted text-sm">
+      {% if comment.replies %}{{ ngettext('%(num)d reply', '%(num)d replies', comment.replies|length) }}{% else %}{{ _('No replies yet') }}{% endif %}
+    </span>
+  </div>
+  {% if reply_to == comment.id %}
+  {% if current_user.is_authenticated %}
+  <form class="composer stack-sm" id="reply-{{ comment.id }}" method="post" action="{{ url_for('main.reply', id=comment.id) }}" novalidate>
+    {{ reply_form.hidden_tag() }}
+    <div class="field">
+      <label for="{{ reply_form.body.id }}">{{ _('Reply to %(name)s', name=comment.author.username) }}</label>
+      {{ reply_form.body(class_='textarea' + (' is-invalid' if reply_form.body.errors else ''),
+                         maxlength=280,
+                         **{'aria-describedby': 'reply-hint-' ~ comment.id ~ (' reply-error-' ~ comment.id if reply_form.body.errors else '')},
+                         **({'aria-invalid': 'true'} if reply_form.body.errors else {})) }}
+      <span class="field-hint" id="reply-hint-{{ comment.id }}">{{ _('Up to 280 characters.') }}</span>
+      {% for error in reply_form.body.errors %}
+      <span class="field-error" id="reply-error-{{ comment.id }}" role="alert">{{ error }}</span>
+      {% endfor %}
+    </div>
+    <div class="cluster">
+      {{ reply_form.submit(class_='btn btn-primary btn-sm') }}
+      <a class="btn btn-secondary btn-sm" href="{{ url_for('main.post', id=post.id) }}#comment-{{ comment.id }}">{{ _('Cancel') }}</a>
+    </div>
+  </form>
+  {% else %}
+  <div class="signin-prompt alert alert-info" id="reply-{{ comment.id }}" role="status">
+    <div class="cluster cluster-between">
+      <span>{{ _('Sign in to reply to %(name)s.', name=comment.author.username) }}</span>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('auth.login', next=request.path) }}">{{ _('Sign in') }}</a>
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+  {% if comment.replies %}
+  <ol class="reply-list" aria-label="{{ _('Replies to %(name)s', name=comment.author.username) }}">
+    {% for reply in comment.replies %}
+    {% include '_reply.html' %}
+    {% endfor %}
+  </ol>
+  {% endif %}
 </li>

@@ -53,6 +53,9 @@
     {% endif %}
 
     {% if comments %}
+    {% if not current_user.is_authenticated %}
+    <div class="alert alert-info" role="status">{{ _("You're browsing as a visitor. Sign in to reply to a comment.") }}</div>
+    {% endif %}
     <ol class="comment-list">
       {% for comment in comments %}
       {% include '_comment.html' %}

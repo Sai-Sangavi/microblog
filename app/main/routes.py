@@ -26,6 +26,7 @@ from app.main.forms import (
     SearchForm,
     MessageForm,
     CommentForm,
+    ReplyForm,
     NewPostForm,
 )
 from sqlalchemy.exc import SQLAlchemyError
@@ -222,12 +223,48 @@ def post(id):
         db.session.commit()
         flash(_("Your comment is posted"))
         return redirect(url_for("main.post", id=post.id) + "#comments")
+    return _render_post(
+        post, form, ReplyForm(), request.args.get("reply_to", type=int)
+    )
+
+
+def _render_post(post, form, reply_form, reply_to):
     comments = db.session.scalars(
-        post.comments.select().order_by(Comment.timestamp.asc(), Comment.id.asc())
+        post.comments.select()
+        .where(Comment.parent_id.is_(None))
+        .order_by(Comment.timestamp.asc(), Comment.id.asc())
     ).all()
     return render_template(
-        "post.html", title=_("Post"), post=post, form=form, comments=comments
+        "post.html",
+        title=_("Post"),
+        post=post,
+        form=form,
+        comments=comments,
+        reply_form=reply_form,
+        reply_to=reply_to,
     )
+
+
+@bp.route("/comment/<int:id>/reply", methods=["POST"])
+def reply(id):
+    parent = db.get_or_404(Comment, id)
+    if not current_user.is_authenticated:
+        return current_app.login_manager.unauthorized()
+    if parent.parent_id is not None:
+        abort(400)  # one level of replies only
+    form = ReplyForm()
+    if form.validate_on_submit():
+        db.session.add(
+            Comment(
+                body=form.body.data, post=parent.post, author=current_user, parent=parent
+            )
+        )
+        db.session.commit()
+        flash(_("Your reply is live"), "toast")
+        return redirect(
+            url_for("main.post", id=parent.post_id) + f"#comment-{parent.id}"
+        )
+    return _render_post(parent.post, CommentForm(), form, parent.id)
 
 
 @bp.route("/user/<username>")

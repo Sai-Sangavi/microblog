@@ -71,6 +71,22 @@ class SearchForm(FlaskForm):
         super(SearchForm, self).__init__(*args, **kwargs)
 
 
+class ReplyForm(FlaskForm):
+    body = TextAreaField(
+        _l("Reply"),
+        validators=[
+            DataRequired(message=_l("Write something before you reply.")),
+            Length(
+                max=280,
+                message=_l(
+                    "This reply is too long. Shorten it to 280 characters to reply."
+                ),
+            ),
+        ],
+    )
+    submit = SubmitField(_l("Reply"))
+
+
 class CommentForm(FlaskForm):
     body = TextAreaField(
         _l("Add a comment"),

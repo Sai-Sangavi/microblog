@@ -325,6 +325,15 @@ class Comment(db.Model):
 
     post: so.Mapped[Post] = so.relationship(back_populates="comments")
     author: so.Mapped[User] = so.relationship(back_populates="comments")
+    parent_id: so.Mapped[Optional[int]] = so.mapped_column(
+        sa.ForeignKey("comment.id"), index=True
+    )
+    parent: so.Mapped[Optional["Comment"]] = so.relationship(
+        back_populates="replies", remote_side=[id]
+    )
+    replies: so.Mapped[list["Comment"]] = so.relationship(
+        back_populates="parent", order_by="Comment.timestamp, Comment.id"
+    )
 
     def __repr__(self):
         return "<Comment {}>".format(self.body)

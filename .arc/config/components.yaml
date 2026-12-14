@@ -2,7 +2,7 @@ version: 2
 components:
   comp_microblog_chore_002_microblog:
     name: Microblog Chore 002 Microblog
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: api_service
     directory: .
     integrations:
@@ -68,7 +68,7 @@ components:
         is present.
   comp_web_ui:
     name: Web UI
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: web_ui
     directory: app
     zone: application
@@ -80,7 +80,7 @@ components:
         framework: Flask
   comp_relational_database:
     name: Relational Database
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: infrastructure
     zone: data
     rule: Only the Flask service and the Task Worker read or write the PostgreSQL
@@ -91,7 +91,7 @@ components:
         managed_service: PostgreSQL
   comp_job_queue:
     name: Job Queue
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: infrastructure
     zone: data
     rule: Background work is enqueued on the 'microblog-tasks' RQ queue in Redis,
@@ -102,7 +102,7 @@ components:
         managed_service: Redis
   comp_task_worker:
     name: Task Worker
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: worker
     directory: apps/task-worker
     integrations:
@@ -137,7 +137,7 @@ components:
       notes: Shares the Flask application's code and dependencies.
   comp_search_index:
     name: Search Index
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: infrastructure
     zone: data
     rule: 'Search is optional: the Flask service must work, without search results,
@@ -148,7 +148,7 @@ components:
         managed_service: Elasticsearch
   comp_microsoft_translator:
     name: Microsoft Translator
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: managed_service
     zone: external
     rule: Post translation calls the hosted Microsoft Translator API with the key
@@ -159,7 +159,7 @@ components:
         managed_service: Microsoft Translator API
   comp_smtp_mail_server:
     name: SMTP Mail Server
-    repo_ref: conn-github-eac659c396fa486f849e8390221860ad
+    repo_ref: conn-github-8ef60b6af97040d98be331ac22930920
     kind: managed_service
     zone: external
     rule: All email is sent through the SMTP server configured in MAIL_* settings.

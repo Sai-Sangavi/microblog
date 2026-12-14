@@ -326,6 +326,18 @@ class Comment(db.Model):
     post: so.Mapped[Post] = so.relationship(back_populates="comments")
     author: so.Mapped[User] = so.relationship(back_populates="comments")
 
+    @property
+    def has_replies(self) -> bool:
+        # Flat comments only: replies arrive with the threaded-replies story.
+        return False
+
+    def can_be_deleted_by(self, user) -> bool:
+        return (
+            user.is_authenticated
+            and not self.has_replies
+            and user.id in (self.user_id, self.post.user_id)
+        )
+
     def __repr__(self):
         return "<Comment {}>".format(self.body)
 

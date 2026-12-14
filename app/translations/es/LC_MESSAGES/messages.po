@@ -362,3 +362,28 @@ msgstr "Ha ocurrido un error inesperado"
 msgid "The administrator has been notified. Sorry for the inconvenience!"
 msgstr "El administrador ha sido notificado. ¡Lamentamos la inconveniencia!"
 
+#: app/main/routes.py
+msgid "Comment deleted"
+msgstr "Comentario eliminado"
+
+#: app/templates/_comment.html
+#, python-format
+msgid "Delete comment by %(user)s"
+msgstr "Eliminar comentario de %(user)s"
+
+#: app/templates/_comment.html
+msgid "Delete"
+msgstr "Eliminar"
+
+#: app/templates/_comment.html
+msgid "Delete this comment?"
+msgstr "¿Eliminar este comentario?"
+
+#: app/templates/_comment.html
+msgid "This removes the comment from the post for everyone. You can't undo it."
+msgstr "Esto elimina el comentario de la publicación para todos. No se puede deshacer."
+
+#: app/templates/_comment.html
+msgid "Delete comment"
+msgstr "Eliminar comentario"
+

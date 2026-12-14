@@ -66,4 +66,33 @@
     {% endif %}
   </section>
 </div>
+<script>
+  (function () {
+    var trigger = null;
+    function parts(id) {
+      return [document.getElementById(id), document.querySelector('[data-backdrop="' + id + '"]')];
+    }
+    function open(btn) {
+      var id = btn.getAttribute('data-open-modal');
+      trigger = btn;
+      parts(id).forEach(function (el) { if (el) el.classList.add('is-open'); });
+      var cancel = document.querySelector('#' + id + ' [data-close-modal]');
+      if (cancel) cancel.focus();
+    }
+    function closeAll() {
+      document.querySelectorAll('.modal.is-open, .backdrop.is-open').forEach(function (el) {
+        el.classList.remove('is-open');
+      });
+      if (trigger) { trigger.focus(); trigger = null; }
+    }
+    document.addEventListener('click', function (e) {
+      var opener = e.target.closest('[data-open-modal]');
+      if (opener) { open(opener); return; }
+      if (e.target.closest('[data-close-modal]') || e.target.matches('.backdrop.is-open')) closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll();
+    });
+  })();
+</script>
 {% endblock %}

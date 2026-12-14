@@ -5,4 +5,22 @@
     <span class="text-muted text-sm">{{ moment(comment.timestamp).fromNow() }}</span>
   </div>
   <p>{{ comment.body }}</p>
+  {% if comment.can_be_deleted_by(current_user) %}
+  <div class="comment-actions cluster">
+    <button type="button" class="btn btn-danger btn-sm" data-open-modal="confirm-delete-{{ comment.id }}" aria-label="{{ _('Delete comment by %(user)s', user=comment.author.username) }}">{{ _('Delete') }}</button>
+  </div>
+  <div class="backdrop" data-backdrop="confirm-delete-{{ comment.id }}"></div>
+  <div class="modal" id="confirm-delete-{{ comment.id }}" role="alertdialog" aria-modal="true" aria-labelledby="cd-title-{{ comment.id }}" aria-describedby="cd-desc-{{ comment.id }}">
+    <h2 id="cd-title-{{ comment.id }}">{{ _('Delete this comment?') }}</h2>
+    <p id="cd-desc-{{ comment.id }}" class="text-muted">{{ _("This removes the comment from the post for everyone. You can't undo it.") }}</p>
+    <blockquote class="comment-quote">{{ comment.author.username }}: {{ comment.body }}</blockquote>
+    <div class="cluster comment-modal-actions">
+      <button type="button" class="btn btn-secondary" data-close-modal>{{ _('Cancel') }}</button>
+      <form method="post" action="{{ url_for('main.delete_comment', id=comment.id) }}">
+        {{ delete_form.hidden_tag() }}
+        <button type="submit" class="btn btn-danger">{{ _('Delete comment') }}</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
 </li>

@@ -226,8 +226,29 @@ def post(id):
         post.comments.select().order_by(Comment.timestamp.asc(), Comment.id.asc())
     ).all()
     return render_template(
-        "post.html", title=_("Post"), post=post, form=form, comments=comments
+        "post.html",
+        title=_("Post"),
+        post=post,
+        form=form,
+        comments=comments,
+        delete_form=EmptyForm(),
     )
+
+
+@bp.route("/comment/<int:id>/delete", methods=["POST"])
+@login_required
+def delete_comment(id):
+    comment = db.get_or_404(Comment, id)
+    if not comment.can_be_deleted_by(current_user):
+        abort(403)
+    form = EmptyForm()
+    if not form.validate_on_submit():
+        abort(400)
+    post_id = comment.post_id
+    db.session.delete(comment)
+    db.session.commit()
+    flash(_("Comment deleted"), "toast")
+    return redirect(url_for("main.post", id=post_id) + "#comments")
 
 
 @bp.route("/user/<username>")

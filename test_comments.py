@@ -1,6 +1,8 @@
 import unittest
 from datetime import datetime, timezone, timedelta
 import sqlalchemy as sa
+from flask import g
+from flask.testing import FlaskClient
 from app import create_app, db
 from app.models import User, Post, Comment
 from config import Config
@@ -166,3 +168,123 @@ class CommentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommentDeleteTests(unittest.TestCase):
+    # Populated by CommentTests.setUp, which setUp below reuses.
+    user: User
+    post: Post
+    url: str
+    client: FlaskClient
+
+    tearDown = CommentTests.tearDown
+    page = CommentTests.page
+
+    def setUp(self):
+        CommentTests.setUp(self)
+        self.other = make_user("bobby")
+
+    def get(self, client, url):
+        # current_user is cached on the shared app context; reset it per request.
+        g.pop("_login_user", None)
+        return client.get(url)
+
+    def send(self, client, url):
+        g.pop("_login_user", None)
+        return client.post(url)
+
+    def test_author_sees_delete_on_own_comment(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        self.client.get("/auth/logout")
+        self.client.post("/auth/login", data={"username": "bobby", "password": "cat"})
+        self.assertIn(f'action="/comment/{c.id}/delete"', self.page())
+
+    def test_post_owner_sees_delete_on_others_comment(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        self.assertIn(f'action="/comment/{c.id}/delete"', self.page())
+
+    def test_delete_opens_confirmation(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        html = self.page()
+        self.assertIn(f'data-open-modal="confirm-delete-{c.id}"', html)
+        self.assertIn('role="alertdialog"', html)
+        self.assertIn("Delete this comment?", html)
+
+    def test_confirm_deletes_comment(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        make_comment(self.post, self.user, "keep me")
+        r = self.client.post(f"/comment/{c.id}/delete", follow_redirects=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(count(), 1)
+        html = r.get_data(as_text=True)
+        self.assertNotIn("bobby text", html)
+        self.assertIn("keep me", html)
+        self.assertIn("Comment deleted", html)
+
+    def test_author_can_delete_via_post(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        self.client.get("/auth/logout")
+        self.client.post("/auth/login", data={"username": "bobby", "password": "cat"})
+        self.client.post(f"/comment/{c.id}/delete")
+        self.assertEqual(count(), 0)
+
+    def test_cancel_is_not_a_submit_and_comment_stays(self):
+        make_comment(self.post, self.other, "bobby text")
+        html = self.page()
+        self.assertRegex(
+            html, r'<button type="button"[^>]*data-close-modal[^>]*>\s*Cancel'
+        )
+        self.assertEqual(count(), 1)
+
+    def test_unrelated_user_has_no_delete(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        make_user("carol")
+        carol = self.app.test_client()
+        g.pop("_login_user", None)
+        carol.post("/auth/login", data={"username": "carol", "password": "cat"})
+        html = self.get(carol, self.url).get_data(as_text=True)
+        self.assertNotIn(f"/comment/{c.id}/delete", html)
+        self.assertEqual(self.send(carol, f"/comment/{c.id}/delete").status_code, 403)
+        self.assertEqual(count(), 1)
+
+    def test_anonymous_has_no_delete(self):
+        c = make_comment(self.post, self.other, "bobby text")
+        anon = self.app.test_client()
+        self.assertNotIn(
+            f"/comment/{c.id}/delete", self.get(anon, self.url).get_data(as_text=True)
+        )
+        r = self.send(anon, f"/comment/{c.id}/delete")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/auth/login", r.headers["Location"])
+        self.assertEqual(count(), 1)
+
+    def test_delete_button_is_danger_small(self):
+        make_comment(self.post, self.other, "bobby text")
+        self.assertRegex(
+            self.page(), r'<button[^>]*class="btn btn-danger btn-sm"[^>]*>\s*Delete'
+        )
+
+    def test_no_edit_action(self):
+        make_comment(self.post, self.user, "my own")
+        html = self.page().lower()
+        self.assertNotIn("edit comment", html)
+        self.assertNotIn("/comment/1/edit", html)
+        self.assertNotIn(">edit<", html)
+
+    def test_comment_with_replies_has_no_delete(self):
+        from unittest.mock import patch, PropertyMock
+
+        c = make_comment(self.post, self.user, "has kids")
+        with patch.object(
+            Comment, "has_replies", new_callable=PropertyMock, return_value=True
+        ):
+            self.assertNotIn(f"/comment/{c.id}/delete", self.page())
+            self.assertEqual(
+                self.client.post(f"/comment/{c.id}/delete").status_code, 403
+            )
+        self.assertEqual(count(), 1)
+
+    def test_guard_rails(self):
+        c = make_comment(self.post, self.user, "x")
+        self.assertEqual(self.client.post("/comment/999/delete").status_code, 404)
+        self.assertEqual(self.client.get(f"/comment/{c.id}/delete").status_code, 405)

@@ -198,12 +198,12 @@ class VideoUploadTests(unittest.TestCase):
         self.assertIn("connection dropped", html)
         self.assertIn("We couldn", html)
 
-    def test_text_field_is_not_inside_failed_state_blocks(self):
+    def test_server_rerender_keeps_submitted_text(self):
         html = self.client.post("/new_post", data={"body": "x" * 141}).get_data(
             as_text=True
         )
         self.assertIn("x" * 141, html)
-        self.assertNotIn("box.value =", html)
+        self.assertNotRegex(html, r"\bbox\.value\s*=")
 
     def test_failed_state_actions_present_and_hidden_by_default(self):
         html = self.client.get("/new_post").get_data(as_text=True)

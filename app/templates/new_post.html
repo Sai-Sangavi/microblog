@@ -138,6 +138,7 @@
       failed = false;
       uploadError.hidden = true;
       failedCard.hidden = true;
+      [retryBtn, publishWithout].forEach(function (b) { b.removeAttribute('aria-describedby'); });
       sync();
     }
 
@@ -154,6 +155,7 @@
         ? text.networkFailed
         : text.fileFailed.replace('{name}', lastFile ? lastFile.name : '');
       uploadError.hidden = false;
+      [retryBtn, publishWithout].forEach(function (b) { b.setAttribute('aria-describedby', 'upload-error'); });
       sync();
       uploadError.focus();
     }
